@@ -1,0 +1,694 @@
+# 공개용 원본. 마스터 이력서에서 공개해도 되는 내용만 추린 것 (GLOSSARY.md).
+# 항목과 불릿의 id는 고유해야 한다. 빌드할 때 src/content.config.ts의 스키마로 검사한다.
+profile:
+  name: 임경락
+  nickname: Whale
+  email: whale2200d@gmail.com
+  github: https://github.com/whale5500d
+  blog: https://whale2200d-developer.tistory.com/
+roles:
+  fe:
+    title: 프론트엔드 개발자
+    summary: 요구사항이 바뀌어도 확장 가능한 구조로 설계하는 프론트엔드 개발자입니다.
+    highlights:
+      - id: fe-highlight-1
+        text: 반복되던 오더북 렌더링 오류를 컨테이너 높이 연동(ResizeObserver) 구조로 재설계해 이후 추가 수정 커밋 없이 유지.
+      - id: fe-highlight-2
+        text: 입력값 검증이 없던 폼·다이얼로그 등 26개 파일에 공용 검증(useHandleInput)을 일괄 적용.
+      - id: fe-highlight-3
+        text: 화면마다 흩어져 있던 tabindex를 공용 컴포넌트로 중앙화해 예기치 않은 포커스 이동을 방지.
+      - id: fe-highlight-4
+        text: REST 폴링에서 발생할 수 있는 시세 오반영 문제를 Websocket 기반 구조로 해결.
+    skills:
+      primary:
+        - Vue
+        - TypeScript
+        - Tanstack Query
+        - TailwindCSS
+        - shadcn/ui
+        - Websocket
+        - Storybook
+      used:
+        - React
+        - Next.js
+        - Recoil
+        - Jotai
+        - Pinia
+        - MUI
+        - Emotion
+        - Vite
+        - Webpack
+        - Node.js(Express)
+        - Figma
+        - GitHub Actions
+    experience:
+      - entry: devtools
+        items:
+          - devtools-websocket
+          - devtools-design-system
+          - devtools-input
+          - devtools-webp
+          - devtools-focus
+          - devtools-pr-bot
+          - devtools-commerce
+          - devtools-transfer
+      - entry: iptob
+        items: []
+    projects:
+      - entry: hyperliquid
+        items:
+          - hyperliquid-orderbook
+          - hyperliquid-input
+      - entry: snowball
+        items:
+          - snowball-debounce
+      - entry: account-book
+        items:
+          - account-book-ui
+    education:
+      - edu-zerobase-fe
+      - edu-zerobase-be
+      - edu-kakao
+      - edu-university
+      - edu-aice
+      - edu-blog
+  be:
+    title: 백엔드 개발자
+    summary: 장애가 나도 서비스가 이어지고 배포 결과를 믿을 수 있도록 설계하는 백엔드 개발자입니다.
+    highlights:
+      - id: be-highlight-1
+        text: EC2에서 8차례 이어진 디스크·메모리 부족을 원인 단위로 나눠 대응하고, 모델 경량화로 4GiB 사양에서 정상 가동.
+      - id: be-highlight-2
+        text: 디스크 재발, 배포 성공 오탐, 의존성 재설치를 원인별로 해결해 GitHub Actions를 9분 0초에서 4분 4초로 단축(약 55%).
+      - id: be-highlight-3
+        text: 모듈 로드 시점에 실행되던 VectorDB 생성 코드를 Lifespan으로 옮기고, FastAPI·Starlette 소스를 추적해 근거를 확보.
+      - id: be-highlight-4
+        text: 최신 GPU의 Cold Start 약 45초가 20초 제한을 넘는 문제를 GPU 고정, 서킷 브레이커, 규칙 경로 폴백으로 해결.
+    skills:
+      primary:
+        - Python(FastAPI)
+        - Pydantic
+        - pytest
+        - uv
+        - Docker
+        - GitHub Actions
+        - AWS EC2
+        - MySQL
+      used:
+        - Java(Spring Boot)
+        - Node.js(Express)
+        - MariaDB
+        - AWS RDS
+        - Nginx
+        - Sentry
+        - RunPod Serverless
+        - LangGraph
+    experience:
+      - entry: devtools
+        items:
+          - devtools-pr-bot
+    projects:
+      - entry: scheduler
+        items:
+          - scheduler-lifespan
+          - scheduler-memory
+          - scheduler-cicd
+          - scheduler-checkpointer
+      - entry: planit
+        items:
+          - planit-places
+          - planit-migration
+          - planit-rules
+          - planit-serving
+          - planit-contract
+      - entry: terms-rag
+        items:
+          - terms-rag-parser
+      - entry: wouldu
+        items:
+          - wouldu-refactor
+    education:
+      - edu-zerobase-be
+      - edu-kakao
+      - edu-zerobase-fe
+      - edu-university
+      - edu-aice
+      - edu-blog
+  ai:
+    title: AI 엔지니어
+    summary: 문제 개선 지점을 검증할 수 있도록 설계하는 AI 엔지니어입니다.
+    highlights:
+      - id: ai-highlight-1
+        text: 규칙 기반 장소 선정을 Semantic ID 생성 모델로 교체. Recall@10 모델 13.8%, 규칙 2.5%, 인기순 5.9%(여행로그 기반 평가).
+      - id: ai-highlight-2
+        text: 프롬프트 기반 LLM을 바로 도입하지 않고 규칙 기반 기준선을 먼저 만들어 7,680개 조합 전수 테스트를 통과(v1 기준).
+      - id: ai-highlight-3
+        text: 약관 조 본문이 소실되던 RAG 파서 오류를 수정해, 공개 10문항 기준 검색 단계 10/10 정답 근거 도출.
+      - id: ai-highlight-4
+        text: float16 전환과 vLLM으로 Output token throughput을 12.80에서 43.99 tok/s로 개선(약 3.4배, Qwen2.5-3B-Instruct, T4).
+    skills:
+      primary:
+        - Python(FastAPI)
+        - PyTorch
+        - LangGraph
+        - LangChain
+        - FAISS
+        - ChromaDB
+        - Pydantic
+        - ONNX Runtime
+        - vLLM
+        - RunPod
+      used:
+        - scikit-learn
+        - Pandas
+        - Seaborn
+        - LangSmith
+        - HG Transformers
+        - AWS EC2
+        - Docker
+        - GitHub Actions
+        - MySQL
+    experience:
+      - entry: iptob
+        items:
+          - iptob-guideline
+      - entry: devtools
+        items: []
+    projects:
+      - entry: planit
+        items:
+          - planit-model
+          - planit-rules
+          - planit-score
+          - planit-serving
+      - entry: terms-rag
+        items:
+          - terms-rag-parser
+          - terms-rag-generation
+      - entry: scheduler
+        items:
+          - scheduler-transformer
+          - scheduler-vllm
+      - entry: wouldu
+        items:
+          - wouldu-llm
+    education:
+      - edu-kakao
+      - edu-aice
+      - edu-zerobase-be
+      - edu-zerobase-fe
+      - edu-university
+      - edu-blog
+experience:
+  - id: devtools
+    name: (주)데브툴즈
+    period: 2024.02.01 ~ 2025.10.01
+    role: 암호화폐 지갑 및 거래소 프론트엔드 개발 · 사원 · 프론트엔드 팀 3명
+    stack:
+      - Vue
+      - Tanstack Query
+      - TailwindCSS
+      - shadcn/ui
+      - Websocket
+    items:
+      - id: devtools-websocket
+        title: 거래소 실시간 데이터 반영 (Websocket 이벤트 방식)
+        bullets:
+          - id: devtools-websocket-problem
+            label: 문제 상황
+            text: REST 폴링은 정해진 주기로만 데이터를 확인해 실시간 반영에 구조적 지연이 있었고, 거래소에서는 데이터 오차가 매매 판단 오류로 이어질 수 있어 지연 시간 개선이 최우선 기준이었음.
+          - id: devtools-websocket-cause
+            label: 원인 분석
+            text: 정해진 주기 사이의 변경이 다음 확인 시점에야 반영되는 폴링 구조.
+          - id: devtools-websocket-action
+            label: 시도한 해결책
+            text: Websocket 기반 양방향 통신으로 이벤트를 수신하는 구조로 전환.
+          - id: devtools-websocket-result
+            label: 결과
+            text: 서버가 변경된 값을 화면에 직접 전송하는 구조로 바꿔 시세 오반영 문제를 해결.
+      - id: devtools-design-system
+        title: 디자인 시스템 구축
+        bullets:
+          - id: devtools-design-system-action
+            label: 시도한 해결책
+            text: 초기 세팅 단계부터 디자인팀과 협업. shadcn/ui 구조를 기반으로 Flex·Typo 커스텀 컴포넌트를 추가하고, Material Design 3의 color role 네이밍을 차용한 색상 토큰을 sm/md/lg/xl 4단계 브레이크포인트에 매핑. 토큰·테마와 컴포넌트를 별도 패키지로 분리하고 Storybook으로 문서화.
+          - id: devtools-design-system-result
+            label: 결과
+            text: 여러 프로젝트에서 공통 컴포넌트로 재사용.
+      - id: devtools-input
+        title: 거래소 숫자 입력 처리 (Strategy 패턴)
+        bullets:
+          - id: devtools-input-problem
+            label: 문제 상황
+            text: 소수점 중복 방지, 키보드·키패드 입력별 예외, 토큰별 최대 길이 제한 등 입력 처리가 복잡했음.
+          - id: devtools-input-action
+            label: 시도한 해결책
+            text: 입력 규칙을 Strategy 패턴으로 추상화. 공통 인터페이스(applyStrategy)만 구현하면 새 규칙을 추가할 수 있게 하고, Context 클래스(InputRegulator)가 여러 전략을 체이닝으로 조합.
+          - id: devtools-input-result
+            label: 결과
+            text: 입력 규칙(키보드, 키패드, 최대 길이, Max/Dollar 버튼)을 구현하고, 이후 프로젝트(wallet)에서 같은 패턴으로 확장.
+      - id: devtools-webp
+        title: 이미지 최적화 (png → webp)
+        bullets:
+          - id: devtools-webp-action
+            label: 시도한 해결책
+            text: 다운로드 유도 페이지, 온보딩, 가이드 등의 png 이미지를 webp로 전환.
+          - id: devtools-webp-result
+            label: 결과
+            text: 프로덕션 코드의 이미지 67개를 전수 조사해 평균 74.0%(전체 용량 기준 78.6%) 파일 크기 절감(커밋 diff 기반 실측).
+      - id: devtools-focus
+        title: 키보드 tab 포커스 순서 개선
+        bullets:
+          - id: devtools-focus-problem
+            label: 문제 상황
+            text: 다이얼로그·폼 컴포넌트에서 예기치 않은 포커스 이동이 발생.
+          - id: devtools-focus-cause
+            label: 원인 분석
+            text: tabindex 기본값이 여러 화면에 흩어져 있었음.
+          - id: devtools-focus-action
+            label: 시도한 해결책
+            text: tabindex 기본값을 core-ui 공용 컴포넌트로 중앙화하고, 마운트 완료 이전에는 tab 포커스 대상에서 제외하도록 반응형으로 전환.
+          - id: devtools-focus-result
+            label: 결과
+            text: 예기치 않은 포커스 이동 방지(키보드 tab 순서·타이밍 제어 범위이며 스크린 리더 대응은 아님).
+      - id: devtools-pr-bot
+        title: PR 등록·리뷰 알림 자동화 (Node.js GitHub Webhook 서버)
+        bullets:
+          - id: devtools-pr-bot-problem
+            label: 문제 상황
+            text: PR 등록 시 별도 알림이 없어 검토자가 등록 여부를 수동으로 확인해야 했음.
+          - id: devtools-pr-bot-action
+            label: 시도한 해결책
+            text: GitHub Webhook으로 PR 생성·검토·수정 요청 이벤트를 수신해 사내 메신저로 알림 발송. Fisher-Yates shuffle 기반 리뷰어 자동 배정, type-check·test 통과 여부에 따른 조건부 알림으로 리뷰 전 1차 품질 검증 게이트 구성.
+          - id: devtools-pr-bot-result
+            label: 결과
+            text: PR 등록·머지 과정 간소화.
+      - id: devtools-commerce
+        title: DApp 쇼핑몰과 어드민
+        bullets:
+          - id: devtools-commerce-note
+            text: DApp 쇼핑몰 사용자 화면과 어드민 화면(재고 확인, 매장 내 상품 검색) 구현.
+      - id: devtools-transfer
+        title: 입금·출금
+        bullets:
+          - id: devtools-transfer-note
+            text: Deposit/Withdraw(입금/출금) 페이지 구현.
+  - id: iptob
+    name: (주)아이피투비
+    period: 2020.01.02 ~ 2022.09.01
+    role: 지식재산 기반 R&D 정부 지원 사업 컨설팅 · 대리 · 기술사업화 및 정책 분석 팀
+    items:
+      - id: iptob-guideline
+        title: AI 학습용 데이터 품질 가이드라인
+        bullets:
+          - id: iptob-guideline-note
+            text: 산학연과 기업 등 여러 단체가 참가하는 AI 학습용 데이터 구축 사업에서 데이터 품질 향상 가이드라인 제작에 참여. AI 학습용 데이터의 개념과 동작 원리를 학습하고, 참가자가 데이터 구축 과정에서 겪는 어려움을 취합해 가이드라인에 반영.
+      - id: iptob-interview
+        title: 전문가 인터뷰
+        bullets:
+          - id: iptob-interview-note
+            text: 도메인 전문가를 대면 인터뷰하고 그 내용을 보고서로 작성.
+projects:
+  - id: planit
+    name: Planit (여행 일정 추천 서비스) · AI 서버
+    period: 2026.08.24 ~ 2026.11.18
+    role: 장소 선정 API, 장소 DB, 장소 선정 모델 설계·학습·평가·서빙 · 팀 5명(풀스택 2, AI 2, 클라우드 1)
+    stack:
+      - FastAPI
+      - pytest
+      - ONNX Runtime
+      - RunPod Serverless
+      - AWS RDS
+      - GitHub Actions
+    url: https://github.com/100-hours-a-week/KTB4-20th-AI
+    items:
+      - id: planit-model
+        title: 장소 선정 모델
+        bullets:
+          - id: planit-model-problem
+            label: 문제 상황
+            text: 규칙 기반 v1은 카테고리 점수에 동점이 없으면 지역·카테고리 구성·회피 조건이 같을 때 그룹이 달라도 같은 장소를 냈고, 장소 간 거리를 보지 않았으며 품질 지표가 없었음.
+          - id: planit-model-action
+            label: 시도한 해결책
+            text: BGE-M3 임베딩과 RQ-VAE로 장소별 Semantic ID를 부여하고, 소형 트랜스포머를 처음부터 학습해 일정을 생성(TIGER 참고). 지역·회피 조건·슬롯 제약은 후보 제한 빔 서치로 유지. AI-Hub 여행로그를 여행자 단위로 70/15/15 분할하고, 합격 기준(규칙 대비 비열세 마진 0.245%p)을 정한 뒤 최종용은 1회만 열람.
+          - id: planit-model-result
+            label: 결과
+            text: 최종 평가(정답 방문 5,856건, 여행자 1,003명)에서 Recall@10 모델 13.8%, 인기순 5.9%, 규칙 2.5%(여행로그 기반 평가이며 서비스 사용자 만족도는 검증하지 않음). 모델 − 규칙 +11.4%p(95% 구간 +10.5~+12.3), 5개 지역 모두 비열세 기준 통과.
+      - id: planit-score
+        title: 그룹 취향 점수 통합
+        bullets:
+          - id: planit-score-problem
+            label: 문제 상황
+            text: 그룹원 취향이 갈릴 때 하나의 그룹 점수로 통합해야 했음.
+          - id: planit-score-cause
+            label: 원인 분석
+            text: 단순 합계·평균은 "전원 3점 합의"와 "1점·5점으로 갈림"을 구분하지 못하고, 5점 리커트라 동점이 잦음.
+          - id: planit-score-action
+            label: 시도한 해결책
+            text: 구성원 개인 평균의 평균에서 모표준편차 × 0.5를 뺀 값으로 통합. 가중치 0.5를 무작위 표본(그룹 200개 × 카테고리 24개, seed 42)으로 시뮬레이션.
+          - id: planit-score-result
+            label: 결과
+            text: 페널티 평균 0.34점, 최대 0.83점(점수 범위 4의 약 8%). 실제 사용자 응답 데이터가 없어 정확성은 미검증.
+      - id: planit-places
+        title: 장소 DB 사전 수집
+        bullets:
+          - id: planit-places-problem
+            label: 문제 상황
+            text: 같은 지역·필터로 호출하면 항상 같은 20개만 반환되고 21번째 장소는 호출할 수 없었음.
+          - id: planit-places-cause
+            label: 원인 분석
+            text: 실시간 Nearby Search는 좌표당 최대 20개만 반환.
+          - id: planit-places-action
+            label: 시도한 해결책
+            text: hex grid 중심점(180개, 반경 2,883m)으로 사전 수집해 RDS에 적재하고 자체 DB에서 조회. 호출 실패 3회 재시도, 연속 5회 실패 시 수집 중단, 5개 테이블로 정규화.
+          - id: planit-places-result
+            label: 결과
+            text: 장소 10,165건(2026-10-11 실측, 평점·리뷰 수가 모두 있는 장소 8,533건), 서비스 지역 5곳(서울·부산·제주·경주·전주).
+      - id: planit-migration
+        title: RDS 이관과 테이블명 충돌
+        bullets:
+          - id: planit-migration-problem
+            label: 문제 상황
+            text: 로컬 DB를 RDS에 이관할 때 백엔드 ERD와 AI 장소 DB의 테이블 이름이 겹침.
+          - id: planit-migration-cause
+            label: 원인 분석
+            text: DROP 권한이 없어 기존 테이블을 바로 지울 수 없었음.
+          - id: planit-migration-action
+            label: 시도한 해결책
+            text: CREATE TABLE ... LIKE + INSERT SELECT로 이관하고 FK를 재생성, EXCEPT 차집합 0건으로 무결성을 검증한 뒤 ai_ 접두사를 추가해 재구축.
+          - id: planit-migration-result
+            label: 결과
+            text: 백엔드와 이름 충돌 없이 재구축.
+      - id: planit-rules
+        title: 규칙 기반 장소 선정(v1)과 조합 전수 테스트
+        bullets:
+          - id: planit-rules-problem
+            label: 문제 상황
+            text: 초기에 프롬프트 기반 LLM 추천을 쓰려 했으나 채택 근거가 부족했음.
+          - id: planit-rules-cause
+            label: 원인 분석
+            text: 장소 선정 입력은 취향 점수, rating, userRatingCount로 전부 숫자여서 순위·필터를 규칙으로 구현할 수 있었음.
+          - id: planit-rules-action
+            label: 시도한 해결책
+            text: LLM 없이 슬롯 구조와 DB 조회 기반 결정론으로 구현. 회피 조건은 조회 단계에서 제외하고, 후보가 부족하면 다음 순위 카테고리에서 보충.
+          - id: planit-rules-result
+            label: 결과
+            text: 지역 5 × 회피 조건 64 × 설문 대표 요청값 24 = 7,680개 조합 전수 테스트 통과(v1 기준). 추천 품질의 정확도를 측정한 것은 아님.
+      - id: planit-serving
+        title: 모델 서빙 (RunPod 서버리스 GPU)
+        bullets:
+          - id: planit-serving-problem
+            label: 문제 상황
+            text: 최신 세대 GPU가 배정되면 Cold Start가 약 45초가 되어 AI 서버의 20초 제한을 넘음.
+          - id: planit-serving-cause
+            label: 원인 분석
+            text: 최신 세대 GPU에는 CUDA 12.4와 onnxruntime-gpu 1.20.2로 미리 컴파일된 커널이 없어 첫 사용 때 컴파일된 것으로 추정(직접 확인하지 못함).
+          - id: planit-serving-action
+            label: 시도한 해결책
+            text: ONNX 산출물 하나로 GPU 경로와 CPU 경로를 구현. GPU 호출에 20초 제한, 서킷 브레이커, 규칙 경로 폴백을 적용하고 GPU를 Ada·Ampere 세대 16GB 그룹으로 고정.
+          - id: planit-serving-result
+            label: 결과
+            text: Warm Start GPU 1.3초, Cold Start 10~13초, CPU 추론 0.28초. CPU가 더 빨랐으나 GPU 서빙 경험을 목표로 GPU를 우선 선택(서버 CPU 경로의 지연·메모리는 미측정).
+      - id: planit-contract
+        title: 응답 계약 합의
+        bullets:
+          - id: planit-contract-note
+            text: 백엔드와 응답 형식(1안 places, 2·3안 routes와 취향 반영도)을 합의.
+  - id: wouldu
+    name: WouldU (AI 해커톤) · AI 서버
+    period: 2026.08.18 ~ 2026.08.21
+    role: AI 파트 전체 지시·설계 · 팀 6명(풀스택 2, AI 2, 클라우드 2)
+    stack:
+      - FastAPI
+      - Pydantic
+      - pytest
+      - Gemini API
+      - Claude API
+      - Docker
+    url: https://github.com/KTB-4-AI-Hackathon/AI_Team
+    items:
+      - id: wouldu-refactor
+        title: API 스키마와 구조 정리
+        bullets:
+          - id: wouldu-refactor-problem
+            label: 문제 상황
+            text: 에러 응답 생성 로직이 중복되었고, API 스키마 필드 타입이 str이었으며, main.py에 라우팅이 모여 있었음.
+          - id: wouldu-refactor-action
+            label: 시도한 해결책
+            text: 필드 타입을 Literal로 통일하고 StrictModel 적용 범위 확대. 에러 응답을 ApiError로 통일, 라우터 분리, pipeline 폴더를 도메인별로 재구성. 체크인 응답 누락을 422로 분류.
+          - id: wouldu-refactor-result
+            label: 결과
+            text: API 스키마·에러 응답·라우터 구조 정리.
+      - id: wouldu-llm
+        title: 모델 비교와 긴 대화 처리 설계 검토
+        bullets:
+          - id: wouldu-llm-problem
+            label: 문제 상황
+            text: 대화 이력 전체를 단일 프롬프트로 전달하는 구조라 컨텍스트 윈도우를 넘는 대화는 처리할 수 없음.
+          - id: wouldu-llm-action
+            label: 시도한 해결책
+            text: Anthropic·Gemini 멀티 프로바이더 client를 구현하고 모델별 병렬 벤치마크로 모델을 비교. 컨텍스트 한계는 단순 절단, 롤링 요약, 맵-리듀스 요약, 중요도 기반 선별 4가지를 비교.
+          - id: wouldu-llm-result
+            label: 결과
+            text: 모델별 병렬 비교로 모델 선택. 맵-리듀스 압축은 설계 검토 단계(구현·실험 전).
+  - id: terms-rag
+    name: 카카오 약관 기반 RAG 성능 최적화
+    period: 2026.08.10 ~ 2026.08.12
+    role: 답변 생성기·평가기 구현 · 팀 2명
+    stack:
+      - FastAPI
+      - FAISS
+      - LangGraph
+      - HG Transformers
+    url: https://github.com/whale5500d/08_KTB_4_AI_Performance_Improvement
+    items:
+      - id: terms-rag-parser
+        title: 약관 조 파싱 오류
+        bullets:
+          - id: terms-rag-parser-problem
+            label: 문제 상황
+            text: 약관의 조 본문 다수가 소실됨.
+          - id: terms-rag-parser-cause
+            label: 원인 분석
+            text: 웹 페이지의 목차와 본문에 조 번호가 중복 등장해 파서가 목차 쪽을 채택.
+          - id: terms-rag-parser-action
+            label: 시도한 해결책
+            text: 본문 컨테이너(div.wrap_terms.wrap_policy)로 파싱 범위를 좁혀 목차를 배제하고, 위치정보 약관은 다중 폴백 선택자로 보강.
+          - id: terms-rag-parser-result
+            label: 결과
+            text: 공개 10문항 기준 검색 단계 10/10 정답 근거 도출.
+      - id: terms-rag-generation
+        title: 생성 단계의 자기모순·중국어 출력과 느린 응답
+        bullets:
+          - id: terms-rag-generation-problem
+            label: 문제 상황
+            text: 정답 근거를 인용하고도 "확인할 수 없음"으로 답하거나 답변 전체가 중국어로 출력됨. 1일차 baseline은 p50 19.6초, p95 39.0초, throughput 0.091 req/s.
+          - id: terms-rag-generation-action
+            label: 시도한 해결책
+            text: few-shot 2개와 모순 금지 규칙 추가. 사전 양자화 체크포인트 두 종(GPTQ-Int4, bnb-4bit)을 실험.
+          - id: terms-rag-generation-result
+            label: 결과
+            text: GPTQ는 버전 충돌로, bnb-4bit는 p50 기준 추론 속도 약 2배 이상 저하로 원복. 공개 10문항 연습 채점(LLM 판정 Gemini 1종) 총점 80.76 → 85.20(본선 점수가 아님).
+  - id: scheduler
+    name: 메시지 기반 스케줄링 자동화 (개인)
+    period: 2026.06.08 ~ 2026.08.07
+    role: Transformer·RAG 파이프라인 구현, EC2·Docker·Nginx 배포, GitHub Actions CI/CD, vLLM 서빙 측정
+    stack:
+      - FastAPI
+      - VectorDB
+      - LangChain
+      - LangGraph
+      - LangSmith
+      - Docker
+    url: https://github.com/whale5500d/07_scheduling_ai_chatbot
+    items:
+      - id: scheduler-transformer
+        title: Transformer 직접 구현과 반복 생성 문제
+        bullets:
+          - id: scheduler-transformer-problem
+            label: 문제 상황
+            text: ANN부터 Transformer까지 10단계로 확장하며 직접 구현한 모델이 반복 생성함.
+          - id: scheduler-transformer-action
+            label: 시도한 해결책
+            text: vocabulary, 학습 데이터, 생성 로직에 EOS 종료 신호를 일관되게 반영하고 instruction tuning 적용.
+          - id: scheduler-transformer-result
+            label: 결과
+            text: 테스트 프롬프트 모두 답변 종료 지점에서 정상 종료.
+      - id: scheduler-vllm
+        title: 서빙 처리량 개선 (vLLM)
+        bullets:
+          - id: scheduler-vllm-problem
+            label: 문제 상황
+            text: Qwen2.5-3B-Instruct를 Transformers 기반으로 서빙할 때의 처리량 개선.
+          - id: scheduler-vllm-cause
+            label: 원인 분석
+            text: bfloat16이 T4 GPU에서 비효율적인 연산 경로를 타는 것을 재측정으로 확인(Mean E2EL 53,739ms → 36,485ms).
+          - id: scheduler-vllm-action
+            label: 시도한 해결책
+            text: float16으로 정밀도를 바꾼 뒤 vLLM 엔진 서버로 전환.
+          - id: scheduler-vllm-result
+            label: 결과
+            text: Output token throughput 12.80 → 43.99 tok/s(약 3.4배), Mean E2EL 36,485ms → 11,092ms. Mean TTFT는 2,370ms → 3,630ms로 증가했고 원인은 미확인.
+      - id: scheduler-lifespan
+        title: FastAPI 서버 생명주기와 VectorDB 생성
+        bullets:
+          - id: scheduler-lifespan-problem
+            label: 문제 상황
+            text: VectorDB 생성 코드가 tools.py의 모듈 수준에서 실행되어 서버 시작·종료 시점과 맞지 않았음.
+          - id: scheduler-lifespan-cause
+            label: 원인 분석
+            text: 생성 로직과 검색 로직이 한 모듈에 있었음.
+          - id: scheduler-lifespan-action
+            label: 시도한 해결책
+            text: 생성 코드를 Lifespan으로 이동해 두 로직을 분리하고, FastAPI·Starlette Router 소스를 추적해 lifespan의 동작 원리를 확인.
+          - id: scheduler-lifespan-result
+            label: 결과
+            text: 이동 위치의 타당성을 소스 코드 수준으로 제시(https://whale2200d-developer.tistory.com/26).
+      - id: scheduler-memory
+        title: EC2 메모리·디스크 부족 8차례
+        bullets:
+          - id: scheduler-memory-problem
+            label: 문제 상황
+            text: 모델 서버 가동이 실패했고 디스크 부족과 메모리 부족이 번갈아 발생.
+          - id: scheduler-memory-cause
+            label: 원인 분석
+            text: 원인이 하나가 아니었음. torch 기본 빌드의 디스크 사용, Python 3.14.4 호환성, torchvision CPU 인덱스 미지정으로 인한 ABI 불일치.
+          - id: scheduler-memory-action
+            label: 시도한 해결책
+            text: 스왑 파일 → 볼륨 8GiB → 20GiB 확장 → 인스턴스 유형 변경(c7i-flex.large 4GiB) → 모델 경량화(gemma-4-E2B-it 약 10GB에서 Qwen2.5-1.5B GGUF 양자화).
+          - id: scheduler-memory-result
+            label: 결과
+            text: 서버 정상 가동, 모델 메모리 요구량을 4GiB 사양 안으로 축소.
+      - id: scheduler-cicd
+        title: CI/CD 디스크 부족, 배포 성공 오탐, 빌드 시간
+        bullets:
+          - id: scheduler-cicd-problem
+            label: 문제 상황
+            text: EBS를 19GB에서 28GB로 확장해도 docker compose pull에서 디스크 부족이 재발했고, pull이 실패해도 deploy job이 성공으로 표시됨.
+          - id: scheduler-cicd-cause
+            label: 원인 분석
+            text: 이미지 압축 크기 3.22GB와 실제 점유량 9.51GB의 차이(압축 해제 단계). 배포 스크립트에 set -e가 없었음.
+          - id: scheduler-cicd-action
+            label: 시도한 해결책
+            text: 미사용 이미지 prune, uv.lock CPU 전용 재생성, Dockerfile의 의존성 설치와 소스 복사 레이어 분리, 배포 스크립트에 ECR 로그인과 set -e 추가.
+          - id: scheduler-cicd-result
+            label: 결과
+            text: GitHub Actions 총 실행 시간 9분 0초 → 4분 4초(약 55% 단축, 캐시 미적용과 적용 실행 1회씩 비교). 디스크 가용 6.8GB → 17GB.
+      - id: scheduler-checkpointer
+        title: LangGraph Checkpointer 직렬화 방식
+        bullets:
+          - id: scheduler-checkpointer-problem
+            label: 문제 상황
+            text: 단일 질문으로 답할 수 없는 경우를 위해 State 지속성(Checkpointer)이 필요했음.
+          - id: scheduler-checkpointer-cause
+            label: 원인 분석
+            text: 역직렬화 과정의 서버 취약점(Insecure Deserialization) 위험.
+          - id: scheduler-checkpointer-action
+            label: 시도한 해결책
+            text: 순수 문자열 직렬화를 채택하고 개발 편의성 저하를 검토(https://whale2200d-developer.tistory.com/25).
+          - id: scheduler-checkpointer-result
+            label: 결과
+            text: 필드 타입 결정 체크리스트와 회고록 작성.
+  - id: hyperliquid
+    name: 거래소 앱 클론 코딩 (Hyperliquid)
+    period: 2025.02.20 ~ 2025.08.21
+    role: 개별 컴포넌트 구현, 레이아웃 설계 · FE 2명
+    stack:
+      - Vue
+      - TailwindCSS
+      - shadcn/ui
+    url: https://github.com/whale5500d/05_crypto_exchange_clone_hyperliquid
+    items:
+      - id: hyperliquid-orderbook
+        title: 오더북 반응형 렌더링
+        bullets:
+          - id: hyperliquid-orderbook-problem
+            label: 문제 상황
+            text: 레이아웃 모드별 표시 항목 개수가 고정값이라, 두 차례 임시 수정 후에도 레이아웃 변경 시 반복적으로 깨짐.
+          - id: hyperliquid-orderbook-cause
+            label: 원인 분석
+            text: 항목 개수가 컨테이너 높이와 연동되지 않음.
+          - id: hyperliquid-orderbook-action
+            label: 시도한 해결책
+            text: 항목 1개당 높이만 상수로 두고 컨테이너 높이는 ResizeObserver로 감지해 렌더링 개수를 computed로 산정.
+          - id: hyperliquid-orderbook-result
+            label: 결과
+            text: 재설계 이후 이 로직의 추가 수정 커밋 없음.
+      - id: hyperliquid-input
+        title: 입력 폼 공용 검증
+        bullets:
+          - id: hyperliquid-input-problem
+            label: 문제 상황
+            text: 가격·수량 입력 폼과 다이얼로그에 입력값 검증이 없었음.
+          - id: hyperliquid-input-cause
+            label: 원인 분석
+            text: 입력값이 v-model로 곧바로 상태에 반영되어 걸러낼 지점이 없었음.
+          - id: hyperliquid-input-action
+            label: 시도한 해결책
+            text: 검증 로직을 공용 composable(useHandleInput)로 추출하고 각 폼을 제어 컴포넌트로 전환.
+          - id: hyperliquid-input-result
+            label: 결과
+            text: 26개 파일에 동일한 검증을 적용(https://github.com/whale5500d/05_crypto_exchange_clone_hyperliquid/commit/f493e77).
+  - id: snowball
+    name: 스노우볼 (주식 배당금 관리 앱)
+    period: 2023.08.23 ~ 2023.12.24
+    role: 주식 검색·등록 페이지 구현 · FE 2명
+    stack:
+      - Next.js
+      - TypeScript
+      - Emotion
+    url: https://github.com/whale5500d/02_snowball
+    items:
+      - id: snowball-debounce
+        title: 검색 입력 디바운스
+        bullets:
+          - id: snowball-debounce-problem
+            label: 문제 상황
+            text: 검색 결과 로직이 입력값과 연결되지 않은 상태였고, 매 입력마다 API가 호출되는 비효율을 막아야 했음.
+          - id: snowball-debounce-action
+            label: 시도한 해결책
+            text: use-debounce로 디바운스 값을 만들어 검색 API 호출과 하이라이트에 연동. 딜레이를 1000ms에서 500ms로 조정.
+          - id: snowball-debounce-result
+            label: 결과
+            text: 검색 요청이 입력 종료 시점에만 발생.
+  - id: account-book
+    name: 가게그만가계 (가계부 앱)
+    period: 2023.10.23 ~ 2023.11.22
+    role: UI 컴포넌트 설계, API 연동 · FE 2명
+    stack:
+      - React
+      - TypeScript
+      - Recoil
+      - MUI
+      - Axios
+      - Vite
+    url: https://github.com/whale5500d/03_account_stop_the_store
+    items:
+      - id: account-book-ui
+        bullets:
+          - id: account-book-ui-note
+            text: 가계부 UI 컴포넌트(캘린더, 일별·월별 결산, 예산·챌린지)와 Axios 기반 API 연동 레이어 구현.
+education:
+  - id: edu-kakao
+    name: Kakao Tech Bootcamp AI 실무 과정 4기
+    period: 2026.05 ~ 2026.11.18
+  - id: edu-aice
+    name: AICE ((주)한국경제신문, (주)KT)
+    period: 2026.02.28
+  - id: edu-zerobase-be
+    name: Zerobase Backend 34기 수료
+    period: 2025.02 ~ 2025.08
+  - id: edu-zerobase-fe
+    name: Zerobase Frontend 11기 수료
+    period: 2023.01 ~ 2023.06
+  - id: edu-university
+    name: 계명대학교 생명과학 전공 (경제금융학 복수전공) 졸업
+    period: 2011.03 ~ 2018.02
+  - id: edu-blog
+    name: 기술 블로그 (학습·트러블슈팅 회고)
+  - id: volunteer-economy
+    name: DGB 그룹 경제교육 봉사활동 (363시간)
+    period: 2017.03 ~ 2017.12
+  - id: volunteer-ged
+    name: 달서구청 주관 검정고시 교육 봉사활동 (231시간)
+    period: 2015.09 ~ 2016.07
