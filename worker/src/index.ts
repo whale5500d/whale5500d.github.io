@@ -1,18 +1,27 @@
-// 채팅 API (ADR-0002, ADR-0004). /probe는 Anthropic 호출 확인용이며 채팅 배포 전에 지운다.
+// 채팅 API (ADR-0002, ADR-0004).
 import source from '../../app/content/resume/source.yaml';
 import { buildCatalog } from './catalog.ts';
+import { hashIp } from './day.ts';
 import { anthropicSelect } from './model.ts';
 import { createPipeline } from './pipeline.ts';
+import { limitReply } from './reply.ts';
 import { parsePrevious } from './selection.ts';
 import { parseSource } from './source.ts';
+import type { Visitor } from './visitor.ts';
+
+export { Visitor } from './visitor.ts';
 
 interface Env {
   ANTHROPIC_API_KEY: string;
+  IP_HASH_SECRET: string;
+  VISITOR: DurableObjectNamespace<Visitor>;
+  ANTHROPIC_BASE_URL?: string; // 로컬 테스트에서 가짜 서버를 가리킬 때만 쓴다
 }
 
 const ALLOWED_ORIGIN = 'https://whale5500d.github.io';
 const MAX_INPUT_CHARS = 5000; // 채팅 횟수 제한과 비용 상한: 1회 5,000자
 const MAX_INPUTS = 20;
+const DAILY_LIMIT = 10; // IP당 하루 10회, 한국 시간 자정 초기화
 
 const parsed = parseSource(source);
 const catalog = buildCatalog(parsed);
@@ -30,7 +39,6 @@ export default {
     if (url.pathname === '/chat') {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
       if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: cors });
-      // TODO(횟수 제한): Durable Objects로 IP 해시별 하루 10회를 세기 전에는 배포하지 않는다.
       let body: unknown;
       try {
         body = await request.json();
@@ -46,21 +54,16 @@ export default {
       ) {
         return Response.json({ error: 'invalid_inputs' }, { status: 400, headers: cors });
       }
-      const run = createPipeline(parsed, anthropicSelect(env.ANTHROPIC_API_KEY));
+      if (!env.IP_HASH_SECRET) return Response.json({ error: 'server_misconfigured' }, { status: 500, headers: cors });
+      // 입력 검사를 통과한 요청만 횟수를 센다. 모델 호출 전에 센 뒤, 서버 쪽 실패는 되돌린다.
+      const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') ?? 'unknown', env.IP_HASH_SECRET);
+      const visitor = env.VISITOR.get(env.VISITOR.idFromName(ipHash));
+      const consumed = await visitor.consume(DAILY_LIMIT);
+      if (!consumed.ok) return Response.json(limitReply(), { status: 429, headers: cors });
+      const run = createPipeline(parsed, anthropicSelect(env.ANTHROPIC_API_KEY, { baseUrl: env.ANTHROPIC_BASE_URL }));
       const reply = await run({ inputs, previous: parsePrevious(previous, catalog) });
+      if (reply.kind === 'error') await visitor.refund();
       return Response.json(reply, { headers: cors });
-    }
-
-    if (url.pathname === '/probe') {
-      if (request.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: cors });
-      const started = Date.now();
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 8, messages: [{ role: 'user', content: '숫자 1만 답하세요.' }] }),
-      });
-      const text = await res.text();
-      return Response.json({ anthropicStatus: res.status, ms: Date.now() - started, body: text.slice(0, 300) }, { headers: cors });
     }
 
     return new Response('Not Found', { status: 404 });

@@ -30,3 +30,9 @@ export const unavailableReply = (): Reply => ({
   reason: 'unavailable',
   message: '지금은 만들 수 없습니다. 아래 직무별 이력서를 이용해 주세요.',
 });
+
+export const limitReply = (): Reply => ({
+  kind: 'error',
+  reason: 'limit',
+  message: '오늘 사용할 수 있는 횟수를 모두 썼습니다. 아래 직무별 이력서를 이용해 주세요.',
+});

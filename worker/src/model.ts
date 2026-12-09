@@ -37,9 +37,10 @@ const SYSTEM = `당신은 개발자 이력서의 항목을 고르는 분류기�
 - conditions: 방문자가 요구한 조건(기술, 경험 등)마다 phrase에 방문자 입력에서 그대로 복사한 짧은 문구를, evidence_ids에 그 조건을 뒷받침하는 원본 ID를 넣습니다. 원본에 근거가 없으면 evidence_ids는 빈 배열입니다. 없는 경험을 있다고 하지 않습니다.
 - 직전 선택이 주어지면 방문자의 새 입력을 반영해 고쳐서 다시 고릅니다.`;
 
-export function anthropicSelect(apiKey: string, model = 'claude-haiku-5-5'): SelectFn {
+export function anthropicSelect(apiKey: string, options: { model?: string; baseUrl?: string } = {}): SelectFn {
+  const { model = 'claude-haiku-5-5', baseUrl = 'https://api.anthropic.com' } = options;
   return async ({ catalog, inputs, previous }) => {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch(`${baseUrl}/v1/messages`, {
       method: 'POST',
       headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       signal: AbortSignal.timeout(25_000),

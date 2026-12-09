@@ -4,5 +4,8 @@
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   // 공개용 원본(YAML)을 문자열로 번들에 넣는다.
+  // IP 해시별 하루 횟수 (무료 플랜은 SQLite 방식만 가능)
+  "durable_objects": { "bindings": [{ "name": "VISITOR", "class_name": "Visitor" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Visitor"] }],
   "rules": [{ "type": "Text", "globs": ["**/*.yaml"], "fallthrough": true }]
 }
