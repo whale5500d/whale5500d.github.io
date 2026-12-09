@@ -4,7 +4,7 @@ import type { Template } from './template';
 
 const hexNo = (c: string) => c.replace('#', '');
 
-export async function renderDocx(resume: ResumeContent, template: Template): Promise<Uint8Array> {
+export async function renderDocx(resume: ResumeContent, template: Template): Promise<Blob> {
   const font = { ascii: template.docxFont, eastAsia: template.docxFont, hAnsi: template.docxFont };
   const half = (pt: number) => Math.round(pt * 2); // docx의 글자 크기는 half-point
   const run = (text: string, o: { bold?: boolean; size?: number; color?: string } = {}) =>
@@ -80,5 +80,6 @@ export async function renderDocx(resume: ResumeContent, template: Template): Pro
       },
     ],
   });
-  return new Uint8Array(await Packer.toBuffer(doc));
+  // 브라우저에서는 toBuffer(Node 전용)를 쓸 수 없다.
+  return Packer.toBlob(doc);
 }
