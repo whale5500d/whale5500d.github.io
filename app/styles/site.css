@@ -178,3 +178,104 @@ main.post {
 .post .last-updated-on {
 	font-style: italic;
 }
+
+/* 직무별 이력서 */
+.resume {
+	font-size: 0.8em;
+	line-height: 1.65;
+}
+.resume .resume-tabs {
+	display: flex;
+	gap: 0.5em;
+	margin-bottom: 1.5em;
+}
+.resume .resume-tabs a {
+	padding: 0.2em 0.9em;
+	color: rgb(var(--gray-dark));
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 999px;
+	text-decoration: none;
+}
+.resume .resume-tabs a.active {
+	color: white;
+	background: var(--accent);
+	border-color: var(--accent);
+}
+.resume .name {
+	margin: 0;
+	font-weight: 600;
+}
+.resume h1 {
+	margin: 0.1em 0 0.3em;
+	font-size: 2em;
+}
+.resume h2 {
+	margin: 2em 0 0.5em;
+	padding-bottom: 0.2em;
+	font-size: 1.3em;
+	color: var(--accent-dark);
+	border-bottom: 1px solid var(--accent-dark);
+}
+.resume h3 {
+	margin: 1.4em 0 0;
+	font-size: 1.05em;
+}
+.resume h3 .period {
+	margin-left: 0.8em;
+	font-size: 0.85em;
+	font-weight: 400;
+	color: rgb(var(--gray));
+}
+.resume h4 {
+	margin: 0.8em 0 0;
+	font-size: 1em;
+}
+.resume .role {
+	margin: 0;
+	color: rgb(var(--gray));
+}
+.resume .contacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3em 1.2em;
+	padding: 0;
+	list-style: none;
+	color: rgb(var(--gray));
+}
+.resume .downloads {
+	display: flex;
+	gap: 0.6em;
+	margin-top: 0.8em;
+}
+.resume .downloads button {
+	padding: 0.4em 1.1em;
+	font: inherit;
+	color: white;
+	background: var(--accent);
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.resume .downloads button:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+.resume .error {
+	color: #b91c1c;
+}
+.resume .skills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	padding: 0;
+	list-style: none;
+}
+.resume .skills li {
+	padding: 0.05em 0.6em;
+	background: rgb(var(--gray-light));
+	border-radius: 6px;
+}
+.resume .skills.used li {
+	background: transparent;
+	border: 1px solid rgb(var(--gray-light));
+}

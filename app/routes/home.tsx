@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { EMAIL, GITHUB_URL, OLD_BLOG_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { pageMeta } from '../seo';
 
@@ -41,6 +42,13 @@ export default function Home() {
       <h2>주력 기술</h2>
       <ul className="skills">
         {skills.map((skill) => <li key={skill}>{skill}</li>)}
+      </ul>
+
+      <h2>직무별 이력서</h2>
+      <ul>
+        <li><Link to="/resume/fe">프론트엔드 개발자</Link></li>
+        <li><Link to="/resume/be">백엔드 개발자</Link></li>
+        <li><Link to="/resume/ai">AI 엔지니어</Link></li>
       </ul>
 
       <h2>링크</h2>

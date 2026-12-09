@@ -8,5 +8,5 @@ const slugs = readdirSync('app/content/blog')
 // SPA 모드(ssr: false) + 빌드 때 주소별 HTML 생성(prerender). 서버 없이 GitHub Pages에 올린다.
 export default {
   ssr: false,
-  prerender: ['/', '/blog', ...slugs.map((s) => `/blog/${s}`)],
+  prerender: ['/', '/blog', '/resume/fe', '/resume/be', '/resume/ai', ...slugs.map((s) => `/blog/${s}`)],
 } satisfies Config;
