@@ -52,7 +52,8 @@ const unique = (ids: string[]) => [...new Set(ids)];
 // 틀린 ID와 방문자 입력에 없는 조건 문구는 그것만 버린다 (채팅 파이프라인과 사실성 보장).
 export function sanitize(selection: ModelSelection, visitorInputs: string[], catalog: Catalog): CheckedSelection {
   const haystack = normalize(visitorInputs.join('\n'));
-  const label = (id: string) => catalog.items.get(id)?.title ?? catalog.highlights.get(id);
+  // 근거는 경력·프로젝트 항목만 인정한다. 핵심 성과 문장은 근거로 보여 주지 않는다.
+  const label = (id: string) => catalog.items.get(id)?.title;
   const conditions: Condition[] = [];
   const seen = new Set<string>();
   for (const { phrase, evidence_ids } of selection.conditions) {

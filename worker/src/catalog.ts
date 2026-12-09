@@ -4,6 +4,7 @@ export interface CatalogItem {
   id: string;
   entry: string;
   title: string; // 항목 제목. 없으면 항목이 속한 경력·프로젝트 이름
+  stack: string[]; // 항목이 속한 경력·프로젝트의 기술 스택
   bullets: string[];
 }
 
@@ -21,6 +22,7 @@ export function buildCatalog(source: Source): Catalog {
         id: item.id,
         entry: entry.name,
         title: item.title ?? entry.name,
+        stack: entry.stack ?? [],
         bullets: item.bullets.map((b) => (b.label ? `${b.label}: ${b.text}` : b.text)),
       });
     }
@@ -39,7 +41,7 @@ export function catalogText(source: Source, catalog: Catalog): string {
   }
   lines.push('## 경력·프로젝트 항목 (item_ids)');
   for (const item of catalog.items.values()) {
-    lines.push(`### ${item.id} | ${item.entry} | ${item.title}`);
+    lines.push(`### ${item.id} | ${item.entry} | ${item.title}${item.stack.length ? ` | 기술: ${item.stack.join(', ')}` : ''}`);
     for (const b of item.bullets) lines.push(`- ${b}`);
   }
   return lines.join('\n');

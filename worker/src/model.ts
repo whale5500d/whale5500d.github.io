@@ -34,7 +34,8 @@ const SYSTEM = `당신은 개발자 이력서의 항목을 고르는 분류기�
 - role: 방문자가 원하는 직무를 fe, be, ai 중 하나로 고릅니다. 여러 직무에 걸치면 가장 가까운 하나를 role로 하고, 다른 직무의 항목도 item_ids에 포함할 수 있습니다. 직무를 판단할 수 없으면 unknown입니다.
 - off_topic: 이력서 조건이나 채용 공고와 무관한 입력이면 true입니다.
 - highlight_ids, item_ids: 아래 원본 목록에 있는 ID만, 이력서에 들어갈 순서대로 고릅니다. 새 ID를 만들지 않습니다.
-- conditions: 방문자가 요구한 조건(기술, 경험 등)마다 phrase에 방문자 입력에서 그대로 복사한 짧은 문구를, evidence_ids에 그 조건을 뒷받침하는 원본 ID를 넣습니다. 원본에 근거가 없으면 evidence_ids는 빈 배열입니다. 없는 경험을 있다고 하지 않습니다.
+- conditions: 방문자가 요구한 조건을 하나씩 나눕니다. phrase는 방문자 입력에서 그대로 복사한 짧은 문구 하나입니다. 기술 이름이나 경험 한 가지(예: "Vue", "Kubernetes 운영")이며, 직무명이나 문장 전체를 넣지 않습니다. 조건이 여러 개면 조건마다 따로 적습니다.
+- evidence_ids: 그 조건을 뒷받침하는 item_ids의 ID만 넣습니다. 항목의 기술 스택이나 본문에 그 조건이 직접 나와야 합니다. 비슷해 보인다는 이유로 넣지 않습니다. 직접 근거가 없으면 빈 배열이고, 없는 경험을 있다고 하지 않습니다.
 - 직전 선택이 주어지면 방문자의 새 입력을 반영해 고쳐서 다시 고릅니다.`;
 
 export function anthropicSelect(apiKey: string, options: { model?: string; baseUrl?: string } = {}): SelectFn {
@@ -62,7 +63,9 @@ export function anthropicSelect(apiKey: string, options: { model?: string; baseU
       }),
     });
     if (!res.ok) throw new Error(`anthropic ${res.status}`);
-    const data = (await res.json()) as { content?: { type: string; input?: unknown }[] };
+    const data = (await res.json()) as { content?: { type: string; input?: unknown }[]; usage?: Record<string, number> };
+    // 비용 확인용. 토큰 수만 기록하고 대화 내용과 키는 남기지 않는다.
+    console.log(JSON.stringify({ model, usage: data.usage }));
     return data.content?.find((b) => b.type === 'tool_use')?.input ?? null;
   };
 }

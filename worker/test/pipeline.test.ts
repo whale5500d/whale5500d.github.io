@@ -75,3 +75,10 @@ test('채팅 답변에는 모델이 쓴 문장이 들어가지 않는다', async
   const r = await createPipeline(source, m.fn)({ inputs: ['Vue'] });
   assert.doesNotMatch(r.message, /10년/);
 });
+
+test('핵심 성과 ID는 근거로 인정하지 않는다', async () => {
+  const m = model({ ...base, conditions: [{ phrase: 'Vue', evidence_ids: ['fe-highlight-1'] }] });
+  const r = await createPipeline(source, m.fn)({ inputs: ['Vue'] });
+  assert.equal(r.kind, 'resume');
+  if (r.kind === 'resume') assert.equal(r.selection.conditions[0].found, false);
+});
