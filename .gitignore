@@ -1,7 +1,7 @@
 # build output
-dist/
-# generated types
-.astro/
+build/
+# react-router 생성 타입
+.react-router/
 
 # dependencies
 node_modules/
