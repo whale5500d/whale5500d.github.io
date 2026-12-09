@@ -2,5 +2,7 @@
   "name": "resume-chat",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // 공개용 원본(YAML)을 문자열로 번들에 넣는다.
+  "rules": [{ "type": "Text", "globs": ["**/*.yaml"], "fallthrough": true }]
 }

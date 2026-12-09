@@ -26,3 +26,7 @@ pnpm-debug.log*
 # 로컬 전용 작업 기록
 .scratch/
 History.md
+
+# Cloudflare Workers 로컬 비밀값
+.dev.vars
+.wrangler/
