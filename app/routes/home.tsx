@@ -45,6 +45,7 @@ export default function Home() {
       </ul>
 
       <h2>직무별 이력서</h2>
+      <p>채용 조건에 맞춘 이력서가 필요하면 <Link to="/chat">맞춤 이력서</Link>를 이용해 주세요.</p>
       <ul>
         <li><Link to="/resume/fe">프론트엔드 개발자</Link></li>
         <li><Link to="/resume/be">백엔드 개발자</Link></li>

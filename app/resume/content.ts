@@ -72,4 +72,43 @@ export function buildResume(id: RoleId): ResumeContent {
   };
 }
 
+export interface ResumeSelection {
+  role: RoleId;
+  highlight_ids: string[];
+  item_ids: string[];
+}
+
+// 채팅이 고른 ID로 이력서를 만든다. 문장은 모두 원본에서 가져온다 (ADR-0002).
+// 항목은 고른 순서를 따르고, 아무것도 고르지 않은 부분은 직무별 이력서의 것을 쓴다.
+export function buildCustomResume(selection: ResumeSelection): ResumeContent {
+  const base = buildResume(selection.role);
+  const allHighlights = new Map(Object.values(data.roles).flatMap((r) => r.highlights.map((h) => [h.id, h.text] as const)));
+  const highlights = selection.highlight_ids.flatMap((id) => allHighlights.get(id) ?? []);
+
+  const pick = (kind: 'experience' | 'projects'): ResumeEntry[] => {
+    const entries = new Map<string, ResumeEntry>();
+    for (const id of selection.item_ids) {
+      const entry = data[kind].find((e) => e.items.some((i) => i.id === id));
+      if (!entry) continue;
+      const item = entry.items.find((i) => i.id === id)!;
+      if (!entries.has(entry.id)) {
+        const { name, period, role, stack, url } = entry;
+        entries.set(entry.id, { title: name, period, role, stack, url, items: [] });
+      }
+      entries.get(entry.id)!.items.push({ title: item.title, bullets: item.bullets.map(({ label, text }) => ({ label, text })) });
+    }
+    return [...entries.values()];
+  };
+  const picked = [
+    { heading: '경력', entries: pick('experience') },
+    { heading: '프로젝트', entries: pick('projects') },
+  ].filter((s) => s.entries.length > 0);
+
+  return {
+    ...base,
+    highlights: highlights.length > 0 ? highlights : base.highlights,
+    sections: picked.length > 0 ? [...picked, ...base.sections.filter((s) => s.heading === '교육·활동')] : base.sections,
+  };
+}
+
 export const fileBaseName = (resume: ResumeContent) => `${resume.name}_${resume.title}_이력서`;

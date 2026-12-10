@@ -38,6 +38,18 @@
 	.site-header .social-links {
 		display: none;
 	}
+	/* 메뉴가 4개라 좁은 화면에서는 간격을 줄여 한 줄에 둔다. */
+	.site-header h2,
+	.site-header nav a {
+		white-space: nowrap;
+		font-size: 0.9em;
+	}
+	.site-header h2 a {
+		font-size: 1em;
+	}
+	.site-header nav a {
+		padding-inline: 0.25em;
+	}
 }
 
 /* 푸터 */
@@ -278,4 +290,121 @@ main.post {
 .resume .skills.used li {
 	background: transparent;
 	border: 1px solid rgb(var(--gray-light));
+}
+
+/* 맞춤 이력서 채팅: 넓은 화면은 왼쪽 채팅, 오른쪽 이력서가 따로 스크롤된다. */
+/* 채팅 페이지는 화면 높이에 맞추고 푸터를 숨긴다. */
+body:has(main.chat) {
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+}
+body:has(main.chat) .site-footer {
+	display: none;
+}
+main.chat {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 1.5em;
+	width: 1200px;
+	padding-block: 1em;
+	box-sizing: border-box;
+}
+.chat .conversation {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	font-size: 0.8em;
+}
+.chat .conversation h1 {
+	margin: 0 0 0.3em;
+	font-size: 1.5em;
+}
+.chat .notice {
+	margin: 0 0 0.8em;
+	color: rgb(var(--gray));
+	font-size: 0.85em;
+}
+.chat .messages {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6em;
+	overflow-y: auto;
+	padding: 0;
+	margin: 0 0 0.8em;
+	list-style: none;
+}
+.chat .messages li {
+	max-width: 90%;
+	padding: 0.5em 0.8em;
+	border-radius: 10px;
+	background: rgb(var(--gray-light));
+	white-space: pre-wrap;
+}
+.chat .messages li.visitor {
+	align-self: flex-end;
+	color: white;
+	background: var(--accent);
+}
+.chat .messages li a {
+	display: inline-block;
+	margin-right: 0.8em;
+}
+.chat form {
+	display: flex;
+	gap: 0.5em;
+	align-items: flex-end;
+}
+.chat textarea {
+	flex: 1;
+	padding: 0.5em;
+	font-family: inherit;
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 6px;
+	resize: vertical;
+}
+.chat form button {
+	padding: 0.5em 1.1em;
+	font: inherit;
+	color: white;
+	background: var(--accent);
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.chat form button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+.chat .preview {
+	min-height: 0;
+	overflow-y: auto;
+	padding: 1em 1.2em;
+	background: white;
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 10px;
+}
+.chat .preview .empty {
+	color: rgb(var(--gray));
+	font-size: 1.1em;
+}
+/* 좁은 화면: 이력서를 위에 두고 그 아래에서 채팅한다. */
+@media (max-width: 720px) {
+	main.chat {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 0.8em;
+		padding-inline: 0.5em;
+	}
+	.chat .preview {
+		order: -1;
+	}
+	.chat .conversation h1,
+	.chat .notice {
+		display: none;
+	}
 }

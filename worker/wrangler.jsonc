@@ -2,7 +2,8 @@
   "name": "resume-chat",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "observability": { "enabled": true },
+  // 요청 자동 기록은 끈다. 헤더의 방문자 IP가 저장되지 않게 하기 위해서다 (ADR-0004). console.log는 남는다.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   // 공개용 원본(YAML)을 문자열로 번들에 넣는다.
   // IP 해시별 하루 횟수 (무료 플랜은 SQLite 방식만 가능)
   "durable_objects": { "bindings": [{ "name": "VISITOR", "class_name": "Visitor" }] },

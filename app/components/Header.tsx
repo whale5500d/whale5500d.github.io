@@ -11,6 +11,7 @@ export function Header() {
         <div className="internal-links">
           <NavLink to="/" end>소개</NavLink>
           <NavLink to="/resume/fe">이력서</NavLink>
+          <NavLink to="/chat">맞춤 이력서</NavLink>
           <NavLink to="/blog">글</NavLink>
         </div>
         <div className="social-links">

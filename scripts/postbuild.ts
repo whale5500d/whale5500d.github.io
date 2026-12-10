@@ -41,6 +41,7 @@ writeFileSync(new URL('rss.xml', out), rss);
 const urls = [
   { loc: `${SITE_URL}/` },
   { loc: `${SITE_URL}/blog` },
+  { loc: `${SITE_URL}/chat` },
   ...['fe', 'be', 'ai'].map((r) => ({ loc: `${SITE_URL}/resume/${r}` })),
   ...posts.map((p) => ({ loc: p.url, lastmod: (p.updatedDate ?? p.pubDate).toISOString() })),
 ];
