@@ -1,4 +1,4 @@
-// 주요 페이지의 콘솔 오류와 이력서 파일 생성을 확인한다. 채팅 서버는 부르지 않는다.
+// 주요 페이지의 콘솔 오류, 빌드본의 스타일, 이력서 파일 생성을 확인한다. 채팅 서버는 부르지 않는다.
 // hydration 속성 불일치는 개발 빌드만 알려 주므로 개발 서버를 띄워 검사한다.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -11,6 +11,22 @@ const PORT = 5199;
 const BASE = `http://localhost:${PORT}`;
 const PREVIEW = `http://localhost:${PORT + 1}`;
 const paths = [...config.prerender, '/no-such-page'];
+
+// 요소마다 비교할 값. 위치와 크기는 transform 애니메이션에 흔들리지 않는 offset 값을 쓴다.
+const SNAPSHOT = `document.fonts.ready.then(() => {
+  const props = ['display', 'position', 'animation-name', 'animation-duration', 'animation-delay', 'animation-timing-function',
+    'animation-fill-mode', 'animation-iteration-count', 'transition-property', 'transition-duration'];
+  const result = {};
+  const walk = (element, key) => {
+    const style = getComputedStyle(element);
+    const box = ['offsetLeft', 'offsetTop', 'offsetWidth', 'offsetHeight'].map((p) => element[p] ?? '-').join(',');
+    result[key] = props.map((p) => style.getPropertyValue(p)).join(' | ') + ' | ' + box;
+    [...element.children].filter((c) => !['SCRIPT', 'STYLE', 'LINK', 'NOSCRIPT'].includes(c.tagName))
+      .forEach((child, i) => walk(child, key + ' > ' + child.tagName.toLowerCase() + '[' + i + ']'));
+  };
+  walk(document.body, 'body');
+  return result;
+})`;
 
 setTimeout(() => {
   console.error('smoke: 시간 초과');
@@ -61,13 +77,26 @@ try {
     for (const error of browser.errors.splice(0)) failures.push(`${path}: ${error.slice(0, 1500)}`);
   }
 
-  // 빌드 압축은 CSS를 바꿀 수 있어 애니메이션은 배포할 빌드에서 확인한다.
-  await browser.goto(`${PREVIEW}/`, 2500);
-  const animations = await browser.run(
-    "[...document.querySelectorAll('.photos img')].map((i) => getComputedStyle(i).animationName + ' ' + getComputedStyle(i).animationDuration).join(', ')",
-  );
-  if (animations !== 'photo-first 4.2s, photo-second 4.2s') failures.push(`빌드: 소개 사진 애니메이션이 다릅니다 (${animations})`);
-  for (const error of browser.errors.splice(0)) failures.push(`빌드: ${error.slice(0, 1500)}`);
+  // 빌드 압축은 CSS의 뜻을 바꿀 수 있다. 같은 페이지의 계산된 스타일이 개발 서버와 빌드본에서 같은지 본다.
+  // 두 서버 모두 첫 방문(프리로더 표시) 상태로 맞춘다.
+  await browser.send('Page.addScriptToEvaluateOnNewDocument', { source: "sessionStorage.removeItem('intro')" });
+  for (const [width, height] of [[1200, 800], [390, 800]]) {
+    await browser.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    for (const path of config.prerender) {
+      const styles = [];
+      // GitHub Pages처럼 빌드본은 끝에 /를 붙여 그 주소의 HTML을 받는다.
+      for (const url of [BASE + path, PREVIEW + path.replace(/\/?$/, '/')]) {
+        await browser.goto(url);
+        styles.push(await browser.run(SNAPSHOT));
+      }
+      for (const error of browser.errors.splice(0)) failures.push(`${path} (폭 ${width}): ${error.slice(0, 1500)}`);
+      const [dev, built] = styles;
+      const diffs = [...new Set([...Object.keys(dev), ...Object.keys(built)])].filter((key) => dev[key] !== built[key]);
+      for (const key of diffs.slice(0, 5)) failures.push(`${path} (폭 ${width}) ${key}\n  개발: ${dev[key]}\n  빌드: ${built[key]}`);
+      if (diffs.length > 5) failures.push(`${path} (폭 ${width}): 다른 요소가 ${diffs.length - 5}개 더 있습니다`);
+    }
+  }
+  await browser.send('Emulation.clearDeviceMetricsOverride');
 
   await browser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   await browser.goto(`${BASE}/resume/fe`);

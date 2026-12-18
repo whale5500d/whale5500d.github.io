@@ -5,7 +5,7 @@
 - 작업 기록: `.scratch/<버전>/` (로컬 전용, 커밋하지 않는다). v1의 지도와 티켓은 `.scratch/v1/map.md`.
 
 ## 화면 확인
-- 코드를 바꾸면 `npm run smoke`(빌드한 뒤 콘솔 오류, 소개 애니메이션, PDF·DOCX). CI도 같은 검사를 한다.
+- 코드를 바꾸면 `npm run smoke`(빌드한 뒤 콘솔 오류, 개발 서버와 빌드본의 스타일 비교, PDF·DOCX). CI도 같은 검사를 한다.
 - 화면 캡처: `node scripts/shot.mjs <주소> <저장.png>` (옵션은 파일 첫머리).
 
 ## 배포
