@@ -636,7 +636,7 @@ main.chat {
 	background: transparent;
 	border: 1px solid var(--line);
 	border-radius: 0;
-	resize: vertical;
+	resize: none;
 }
 .chat form button {
 	padding: 0.5em 1.1em;
