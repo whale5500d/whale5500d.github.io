@@ -13,10 +13,16 @@ export async function openBrowser() {
   const dir = mkdtempSync(join(tmpdir(), 'chrome-'));
   const flags = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${dir}`];
   if (process.env.CI) flags.push('--no-sandbox');
-  const chrome = spawn(CHROME, [...flags, 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(CHROME, [...flags, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // 시작에 실패하면 원인을 보여 줄 수 있게 마지막 출력만 남긴다.
+  let log = '';
+  chrome.stderr.on('data', (data) => (log = (log + data).slice(-2000)));
   const portFile = join(dir, 'DevToolsActivePort');
   for (let i = 0; !existsSync(portFile) || !readFileSync(portFile, 'utf8').includes('\n'); i++) {
-    if (i > 100) throw new Error('Chrome이 시작하지 않았습니다. CHROME 환경 변수로 경로를 지정하세요.');
+    if (i > 300 || chrome.exitCode !== null) {
+      chrome.kill();
+      throw new Error(`Chrome이 시작하지 않았습니다 (종료 코드 ${chrome.exitCode}). CHROME 환경 변수로 경로를 지정하세요.\n${log}`);
+    }
     await sleep(100);
   }
   const port = readFileSync(portFile, 'utf8').split('\n')[0];
