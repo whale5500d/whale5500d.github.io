@@ -1,10 +1,31 @@
-import { AlignmentType, BorderStyle, Document, ExternalHyperlink, Packer, Paragraph, TextRun } from 'docx';
+import { AlignmentType, BorderStyle, Document, ExternalHyperlink, ImageRun, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from 'docx';
 import type { ResumeContent } from './content';
 import type { Template } from './template';
 
 const hexNo = (c: string) => c.replace('#', '');
 
-export async function renderDocx(resume: ResumeContent, template: Template): Promise<Blob> {
+// 테두리 없는 2칸 표로 사진을 왼쪽, 머리글을 오른쪽에 놓는다. 폭은 twip.
+function withPhoto(photo: Uint8Array, header: Paragraph[]) {
+  const none = { style: BorderStyle.NONE, size: 0, color: 'auto' };
+  const borders = { top: none, bottom: none, left: none, right: none };
+  const widths = [2240, 7666]; // 합이 본문 폭(11906 - 좌우 여백 2000)
+  // 3.5 × 4.5cm를 96dpi 픽셀로 적는다.
+  const image = new ImageRun({ type: 'jpg', data: photo, transformation: { width: 132, height: 170 } });
+  return new Table({
+    width: { size: widths[0] + widths[1], type: WidthType.DXA },
+    columnWidths: widths,
+    borders: { ...borders, insideHorizontal: none, insideVertical: none },
+    rows: [
+      new TableRow({
+        children: [[new Paragraph({ children: [image] })], header].map(
+          (children, i) => new TableCell({ width: { size: widths[i], type: WidthType.DXA }, borders, children }),
+        ),
+      }),
+    ],
+  });
+}
+
+export async function renderDocx(resume: ResumeContent, template: Template, photo?: Uint8Array): Promise<Blob> {
   const font = { ascii: template.docxFont, eastAsia: template.docxFont, hAnsi: template.docxFont };
   const half = (pt: number) => Math.round(pt * 2); // docx의 글자 크기는 half-point
   const run = (text: string, o: { bold?: boolean; size?: number; color?: string } = {}) =>
@@ -25,11 +46,15 @@ export async function renderDocx(resume: ResumeContent, template: Template): Pro
         : undefined,
     });
 
-  const children: Paragraph[] = [
+  const header = [
     new Paragraph({ children: [run(resume.name, { bold: true, size: template.nameSizePt })], spacing: { after: 0 } }),
     para([run(resume.title, { size: 13, color: template.accent })], { after: 40 }),
     para([run(resume.contacts.map((c) => `${c.label} ${c.value}`).join('  ·  '), { color: template.muted })], { after: 120 }),
     para([run(resume.summary, { size: template.bodySizePt + 1 })], { after: 80 }),
+  ];
+
+  const children: (Paragraph | Table)[] = [
+    ...(photo ? [withPhoto(photo, header)] : header),
     heading('핵심 성과'),
     ...resume.highlights.map((h) => para([run(h)], { bullet: 0 })),
     heading('기술'),

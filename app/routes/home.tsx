@@ -1,5 +1,7 @@
-import { Link } from 'react-router';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { EMAIL, GITHUB_URL, OLD_BLOG_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { entry } from '../entry';
 import { pageMeta } from '../seo';
 
 const experiences = [
@@ -26,6 +28,10 @@ const skills = [
 export const meta = () => pageMeta(`${SITE_TITLE} | Product Engineer`, SITE_DESCRIPTION, '/');
 
 export default function Home() {
+  // 사이트에 처음 들어온 화면에서만 프리로더가 끝나기를 기다린다. 탭을 옮겨 오면 기다리지 않는다.
+  const { pathname } = useLocation();
+  const [firstEntry] = useState(() => !entry.left && (entry.path === null || entry.path === pathname));
+
   return (
     <main className="intro">
       <section className="hero">
@@ -38,7 +44,10 @@ export default function Home() {
             <Link to="/resume/fe">이력서 보기</Link>
           </p>
         </div>
-        <img className="mascot" src="/whale.svg" alt="고래 마스코트" width={240} height={240} />
+        <div className={firstEntry ? 'photos first' : 'photos'}>
+          <img src="/profile.jpg" alt={`${SITE_TITLE} 증명사진`} width={154} height={198} />
+          <img src="/profile-github.jpg" alt={`${SITE_TITLE} 부트캠프 행사 사진`} width={154} height={198} />
+        </div>
       </section>
 
       <section className="experiences" aria-label="핵심 경험">

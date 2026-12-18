@@ -4,6 +4,7 @@ import type { ResumeContent } from './content';
 import type { Template } from './template';
 
 const A4 = { w: 595.28, h: 841.89 };
+const PHOTO = { w: 99.2, h: 127.6, gap: 14 }; // 3.5 × 4.5cm 증명사진
 const hex = (c: string) => rgb(...([1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255) as [number, number, number]));
 
 // 공백(어절) 기준으로 나누고, 한 어절이 너무 길면 글자 단위로 자른다. 금칙 처리는 하지 않는다.
@@ -35,7 +36,7 @@ function wrap(text: string, font: PDFFont, size: number, maxWidth: number): stri
   return lines;
 }
 
-export async function renderPdf(resume: ResumeContent, template: Template): Promise<Uint8Array> {
+export async function renderPdf(resume: ResumeContent, template: Template, photo?: Uint8Array): Promise<Uint8Array> {
   const [regularBytes, boldBytes] = await Promise.all(
     [template.pdfFont.regular, template.pdfFont.bold].map(async (url) => {
       const res = await fetch(url);
@@ -94,10 +95,15 @@ export async function renderPdf(resume: ResumeContent, template: Template): Prom
     }
   };
 
-  text(resume.name, { font: bold, size: template.nameSizePt, gapAfter: 0 });
-  text(resume.title, { size: 13, color: template.accent, gapAfter: 2 });
-  text(resume.contacts.map((c) => `${c.label} ${c.value}`).join('  ·  '), { size: body - 0.5, color: template.muted, gapAfter: 6 });
-  text(resume.summary, { size: body + 1, gapAfter: 4 });
+  // 사진은 왼쪽 위에 놓고, 이름부터 요약까지는 그 오른쪽에 쓴다.
+  const indent = photo ? PHOTO.w + PHOTO.gap : 0;
+  const top = y;
+  if (photo) page.drawImage(await pdf.embedJpg(photo), { x: M, y: top - PHOTO.h, width: PHOTO.w, height: PHOTO.h });
+  text(resume.name, { font: bold, size: template.nameSizePt, indent, gapAfter: 0 });
+  text(resume.title, { size: 13, color: template.accent, indent, gapAfter: 2 });
+  text(resume.contacts.map((c) => `${c.label} ${c.value}`).join('  ·  '), { size: body - 0.5, color: template.muted, indent, gapAfter: 6 });
+  text(resume.summary, { size: body + 1, indent, gapAfter: 4 });
+  if (photo) y = Math.min(y, top - PHOTO.h - 4);
 
   heading('핵심 성과');
   for (const h of resume.highlights) text(h, { marker: '•', indent: 2 });

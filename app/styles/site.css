@@ -116,10 +116,75 @@
 	background: var(--block);
 	color: var(--on-block);
 }
-.intro .hero .mascot {
+/* 사진 두 장. 한 장씩 가운데에서 보여 준 뒤 겹쳐 놓는다. */
+.intro .hero .photos {
+	--w: 154px;
+	--h: 198px;
+	--dx: 100px;
+	--dy: 42px;
+	--spread: 28px;
+	position: relative;
 	flex: none;
-	width: clamp(150px, 22vw, 240px);
-	height: auto;
+	width: calc(var(--w) + var(--dx));
+	height: calc(var(--h) + var(--dy));
+}
+.intro .hero .photos img {
+	position: absolute;
+	width: var(--w);
+	height: var(--h);
+	object-fit: cover;
+	border: 4px solid var(--on-block);
+	box-sizing: border-box;
+	box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+	animation: 4.2s ease both;
+	/* 등장 애니메이션이 transform을 쓰므로 펼침은 translate와 rotate로 한다. */
+	transition: translate 0.3s ease, rotate 0.3s ease;
+}
+.intro .hero .photos:hover img:first-child {
+	translate: calc(var(--spread) * -1) 0;
+	rotate: -3deg;
+}
+.intro .hero .photos:hover img:last-child {
+	translate: var(--spread) 0;
+	rotate: 3deg;
+}
+.intro .hero .photos img:first-child {
+	top: 0;
+	left: 0;
+	transform: rotate(-5deg);
+	animation-name: photo-first;
+}
+/* 원본이 정사각형이라 얼굴이 가운데 오게 잘라 쓴다. */
+.intro .hero .photos img:last-child {
+	top: var(--dy);
+	left: var(--dx);
+	object-position: 32% center;
+	transform: rotate(5deg);
+	animation-name: photo-second;
+}
+/* 프리로더가 뜨는 방문에서는 프리로더가 사라진 뒤에 시작한다. */
+:root:not([data-intro='seen']) .intro .hero .photos.first img {
+	animation-delay: 2.7s;
+}
+@keyframes photo-first {
+	0% { opacity: 0; transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2)); }
+	10%, 33% { opacity: 1; transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2)); }
+	43% { opacity: 0; transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2)); }
+	43.1%, 86% { opacity: 0; transform: rotate(-5deg); }
+	100% { opacity: 1; transform: rotate(-5deg); }
+}
+@keyframes photo-second {
+	0%, 43% { opacity: 0; transform: translate(calc(var(--dx) / -2), calc(var(--dy) / -2)); }
+	53%, 76% { opacity: 1; transform: translate(calc(var(--dx) / -2), calc(var(--dy) / -2)); }
+	86% { opacity: 0; transform: translate(calc(var(--dx) / -2), calc(var(--dy) / -2)); }
+	86.1% { opacity: 0; transform: rotate(5deg); }
+	100% { opacity: 1; transform: rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.intro .hero .photos img {
+		animation: none;
+		transition: none;
+	}
 }
 .intro .hero .name {
 	margin: 0 0 1.5em;
@@ -196,7 +261,14 @@
 	gap: 0.4em 1.8em;
 }
 /* 좁은 창에서도 제목이 한 줄에 들어가게 한다. */
-@media (max-width: 900px) {
+@media (max-width: 940px) {
+	.intro .hero .photos {
+		--w: 119px;
+		--h: 153px;
+		--dx: 60px;
+		--dy: 32px;
+		--spread: 22px;
+	}
 	.intro .hero h1 {
 		font-size: 2.6em;
 	}
@@ -207,15 +279,15 @@
 	}
 }
 @media (max-width: 720px) {
+	.intro .hero .photos {
+		--dx: 90px;
+		--spread: 14px;
+	}
 	.intro .hero {
 		padding: 2em 1.4em;
 		flex-direction: column-reverse;
 		align-items: flex-start;
 		gap: 1.5em;
-	}
-	.intro .hero .mascot {
-		width: 150px;
-		height: 150px;
 	}
 	.intro .hero h1 {
 		font-size: 2.3em;
@@ -279,6 +351,20 @@
 @media (prefers-reduced-motion: reduce) {
 	.loading .mascot,
 	.loading .mascot path {
+		animation: none !important;
+	}
+}
+
+/* 맞춤 이력서는 위에서부터 차례로 나타난다. */
+.reveal :is(.resume-head, section:not(:has(article)), section > h2, article) {
+	animation: reveal 0.4s ease both;
+	animation-delay: calc(var(--i, 0) * 0.2s);
+}
+@keyframes reveal {
+	from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal * {
 		animation: none !important;
 	}
 }
@@ -394,6 +480,8 @@ main.resume {
 	width: 154px;
 	height: 198px;
 	object-fit: cover;
+	/* 오른쪽과 아래에만 좁게 드리운다. */
+	box-shadow: 5px 5px 8px -3px rgb(0 0 0 / 0.35);
 }
 @media (max-width: 720px) {
 	.resume .resume-head {

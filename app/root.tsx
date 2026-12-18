@@ -1,10 +1,12 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './styles/global.css';
 import './styles/site.css';
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
+import { useEffect } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Preloader } from './components/Preloader';
+import { entry } from './entry';
 import { Whale } from './components/Whale';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -42,6 +44,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (entry.path === null) entry.path = pathname;
+    else if (pathname !== entry.path) entry.left = true;
+  }, [pathname]);
+
   return (
     <>
       <Header />

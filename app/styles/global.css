@@ -18,6 +18,11 @@
 :root[data-theme='dark'] {
 	color-scheme: dark;
 }
+/* 화면 모드를 바꿀 때 겹쳐 사라지는 시간. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.2s;
+}
 /* 스크롤바 자리를 항상 비워 둬 스크롤 유무에 따라 화면이 좌우로 밀리지 않게 한다. */
 html {
 	scrollbar-gutter: stable;

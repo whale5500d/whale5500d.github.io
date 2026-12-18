@@ -4,7 +4,15 @@ export function ThemeToggle() {
     const root = document.documentElement;
     const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = current === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
+    const apply = () => {
+      root.dataset.theme = next;
+    };
+    // 지원하는 브라우저에서는 이전 화면에서 새 화면으로 겹쳐 사라지듯 바꾼다.
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
     try {
       localStorage.setItem('theme', next);
     } catch {

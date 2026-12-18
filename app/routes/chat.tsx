@@ -30,9 +30,11 @@ export default function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputs, setInputs] = useState<string[]>([]);
   const [selection, setSelection] = useState<ResumeSelection | null>(null);
+  const [revision, setRevision] = useState(0); // 이력서를 새로 받을 때마다 등장 효과를 다시 재생한다
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const list = useRef<HTMLUListElement>(null);
+  const preview = useRef<HTMLElement>(null);
 
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight });
@@ -54,7 +56,11 @@ export default function Chat() {
       // 429(횟수 초과)도 같은 모양의 답변을 돌려준다.
       if (!res.ok && res.status !== 429) throw new Error(`chat ${res.status}`);
       const reply = (await res.json()) as Reply;
-      if (reply.kind === 'resume') setSelection(reply.selection);
+      if (reply.kind === 'resume') {
+        setSelection(reply.selection);
+        setRevision((n) => n + 1);
+        preview.current?.scrollTo({ top: 0 });
+      }
       if (reply.kind === 'resume' || reply.kind === 'ask') setInputs(next);
       else setDraft(reply.kind === 'error' ? text : '');
       setMessages((m) => [...m, { from: 'server', text: reply.message, showResumeLinks: reply.kind === 'error' }]);
@@ -111,8 +117,14 @@ export default function Chat() {
           <button type="submit" disabled={busy || !draft.trim()}>보내기</button>
         </form>
       </section>
-      <section className="preview resume" aria-label="맞춤 이력서 미리보기">
-        {resume ? <ResumeView resume={resume} /> : <p className="empty">조건을 보내면 여기에 이력서가 나타납니다.</p>}
+      <section className="preview resume" aria-label="맞춤 이력서 미리보기" ref={preview}>
+        {resume ? (
+          <div className="reveal" key={revision}>
+            <ResumeView resume={resume} />
+          </div>
+        ) : (
+          <p className="empty">조건을 보내면 여기에 이력서가 나타납니다.</p>
+        )}
       </section>
     </main>
   );

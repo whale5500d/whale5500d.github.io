@@ -1,7 +1,6 @@
 import { useId } from 'react';
 
 // 고래 마스코트. 선 색은 글자색(currentColor)을 따른다.
-// public/whale.svg(소개 색면)와 같은 선이므로 모양을 바꾸면 함께 고친다.
 export function Whale({ className }: { className?: string }) {
   const mask = `whale${useId().replace(/\W/g, '')}`;
   return (

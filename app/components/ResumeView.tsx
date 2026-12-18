@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import type { ResumeContent } from '../resume/content';
 import { downloadResume, type ResumeFormat } from '../resume/download';
 
@@ -11,7 +11,7 @@ export function ResumeView({ resume, photo }: { resume: ResumeContent; photo?: s
     setBusy(format);
     setFailed(false);
     try {
-      await downloadResume(resume, format);
+      await downloadResume(resume, format, photo);
     } catch (error) {
       console.error(error);
       setFailed(true);
@@ -20,9 +20,13 @@ export function ResumeView({ resume, photo }: { resume: ResumeContent; photo?: s
     }
   };
 
+  // 맞춤 이력서에서 위에서부터 차례로 나타나게 할 때 쓰는 순번이다.
+  let order = 0;
+  const step = () => ({ '--i': order++ }) as CSSProperties;
+
   return (
     <>
-      <header className="resume-head">
+      <header className="resume-head" style={step()}>
         {photo && <img className="photo" src={photo} alt={`${resume.name} 증명사진`} width={154} height={198} />}
         <div>
           <p className="name">{resume.name}</p>
@@ -44,14 +48,14 @@ export function ResumeView({ resume, photo }: { resume: ResumeContent; photo?: s
         </div>
       </header>
 
-      <section>
+      <section style={step()}>
         <h2>핵심 성과</h2>
         <ul>
           {resume.highlights.map((text) => <li key={text}>{text}</li>)}
         </ul>
       </section>
 
-      <section>
+      <section style={step()}>
         <h2>기술</h2>
         <p><strong>주력</strong></p>
         <ul className="skills">
@@ -65,9 +69,9 @@ export function ResumeView({ resume, photo }: { resume: ResumeContent; photo?: s
 
       {resume.sections.map((section) => (
         <section key={section.heading}>
-          <h2>{section.heading}</h2>
+          <h2 style={step()}>{section.heading}</h2>
           {section.entries.map((entry) => (
-            <article key={entry.title}>
+            <article key={entry.title} style={step()}>
               <h3>
                 {entry.title}
                 {entry.period && <span className="period">{entry.period}</span>}
