@@ -15,7 +15,7 @@ export interface ModelSelection {
 export interface Condition {
   phrase: string;
   found: boolean;
-  evidence: string[]; // 근거 항목 제목
+  evidence: string[]; // 근거 항목 제목. 항목 근거 없이 보유 기술에만 있으면 '보유 기술'
 }
 
 export interface CheckedSelection {
@@ -48,19 +48,26 @@ export function parseModelSelection(raw: unknown): ModelSelection | null {
 
 const normalize = (s: string) => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
 const unique = (ids: string[]) => [...new Set(ids)];
+// 직무명뿐인 문구("백엔드 개발자", "AI 엔지니어")는 조건이 아니다. 모델이 뽑아도 코드가 버린다.
+// 다른 말이 붙으면 남긴다 ("AI 엔지니어 경력 10년", "React 개발자").
+const JOB_TITLE = /^(웹 ?)?((프론트엔드|프론트|백엔드|서버|ai|ml|에이전트) ?)?(개발자|개발|엔지니어)$/;
 
 // 틀린 ID와 방문자 입력에 없는 조건 문구는 그것만 버린다 (채팅 파이프라인과 사실성 보장).
 export function sanitize(selection: ModelSelection, visitorInputs: string[], catalog: Catalog): CheckedSelection {
   const haystack = normalize(visitorInputs.join('\n'));
   // 근거는 경력·프로젝트 항목만 인정한다. 핵심 성과 문장은 근거로 보여 주지 않는다.
   const label = (id: string) => catalog.items.get(id)?.title;
+  // 항목 근거가 없어도 보유 기술 이름과 정확히 같으면 있다고 본다. 모델이 아니라 코드가 판정한다.
+  // 부분 일치는 인정하지 않는다 ("React Native"는 "React"가 아니다).
+  const skills = new Set(catalog.skills.map(normalize));
   const conditions: Condition[] = [];
   const seen = new Set<string>();
   for (const { phrase, evidence_ids } of selection.conditions) {
     const p = normalize(phrase);
-    if (p.length === 0 || p.length > 60 || !haystack.includes(p) || seen.has(p)) continue;
+    if (p.length === 0 || p.length > 60 || !haystack.includes(p) || seen.has(p) || JOB_TITLE.test(p)) continue;
     seen.add(p);
     const evidence = unique(evidence_ids).flatMap((id) => label(id) ?? []);
+    if (evidence.length === 0 && skills.has(p)) evidence.push('보유 기술');
     conditions.push({ phrase: phrase.trim(), found: evidence.length > 0, evidence });
   }
   return {

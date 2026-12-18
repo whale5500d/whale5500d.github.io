@@ -77,8 +77,29 @@ test('채팅 답변에는 모델이 쓴 문장이 들어가지 않는다', async
 });
 
 test('핵심 성과 ID는 근거로 인정하지 않는다', async () => {
-  const m = model({ ...base, conditions: [{ phrase: 'Vue', evidence_ids: ['fe-highlight-1'] }] });
-  const r = await createPipeline(source, m.fn)({ inputs: ['Vue'] });
+  const m = model({ ...base, conditions: [{ phrase: '오더북', evidence_ids: ['fe-highlight-1'] }] });
+  const r = await createPipeline(source, m.fn)({ inputs: ['오더북'] });
   assert.equal(r.kind, 'resume');
   if (r.kind === 'resume') assert.equal(r.selection.conditions[0].found, false);
+});
+
+test('항목 근거가 없어도 보유 기술 이름과 정확히 같으면 "있음"이다', async () => {
+  const phrases = ['MySQL', 'pytorch', 'Spring Boot', 'React Native', 'SQL'];
+  const m = model({ ...base, conditions: phrases.map((phrase) => ({ phrase, evidence_ids: [] })) });
+  const r = await createPipeline(source, m.fn)({ inputs: [phrases.join(', ')] });
+  assert.equal(r.kind, 'resume');
+  if (r.kind === 'resume') {
+    assert.deepEqual(r.selection.conditions.map((c) => c.found), [true, true, true, false, false]);
+    assert.match(r.message, /"MySQL": 있음\. 근거: 보유 기술/);
+  }
+});
+
+test('직무명뿐인 조건은 버리고, 다른 말이 붙은 조건은 남긴다', async () => {
+  const titles = ['프론트엔드 개발자', '백엔드 개발자', 'AI 엔지니어', '서버 개발', '프론트 개발', '에이전트 개발자', '웹 프론트엔드 엔지니어'];
+  const kept = ['AI 엔지니어 경력', 'React 개발자', '앱 개발'];
+  const phrases = [...titles, ...kept];
+  const m = model({ ...base, conditions: phrases.map((phrase) => ({ phrase, evidence_ids: [] })) });
+  const r = await createPipeline(source, m.fn)({ inputs: [phrases.join(', ')] });
+  assert.equal(r.kind, 'resume');
+  if (r.kind === 'resume') assert.deepEqual(r.selection.conditions.map((c) => c.phrase), kept);
 });

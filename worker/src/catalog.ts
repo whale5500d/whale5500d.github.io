@@ -12,6 +12,7 @@ export interface CatalogItem {
 export interface Catalog {
   items: Map<string, CatalogItem>;
   highlights: Map<string, string>; // id → 문장
+  skills: string[]; // 모든 직무의 보유 기술 이름. "A(B)"는 A와 B도 따로 넣는다
 }
 
 export function buildCatalog(source: Source): Catalog {
@@ -29,7 +30,13 @@ export function buildCatalog(source: Source): Catalog {
   }
   const highlights = new Map<string, string>();
   for (const role of Object.values(source.roles)) for (const h of role.highlights) highlights.set(h.id, h.text);
-  return { items, highlights };
+  const skills = Object.values(source.roles)
+    .flatMap((r) => [...r.skills.primary, ...r.skills.used])
+    .flatMap((name) => {
+      const parts = /^(.+)\((.+)\)$/.exec(name);
+      return parts ? [name, parts[1], parts[2]] : [name];
+    });
+  return { items, highlights, skills: [...new Set(skills)] };
 }
 
 // 모델에 보내는 원본 전체. 문장은 모델이 베끼는 것이 아니라 근거를 판단하는 데만 쓴다.
