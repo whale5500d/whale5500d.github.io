@@ -30,3 +30,6 @@ History.md
 # Cloudflare Workers 로컬 비밀값
 .dev.vars
 .wrangler/
+
+# 사실성 테스트 결과
+worker/eval/result-*.json
