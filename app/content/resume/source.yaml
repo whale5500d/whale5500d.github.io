@@ -204,8 +204,6 @@ experience:
     name: (주)데브툴즈
     period: 2024.02.01 ~ 2025.10.01
     role: 암호화폐 지갑 및 거래소 프론트엔드 개발 · 사원 · 프론트엔드 팀 3명
-    position: 사원
-    department: 프론트엔드 팀
     stack:
       - Vue
       - Tanstack Query
@@ -299,8 +297,6 @@ experience:
     name: (주)아이피투비
     period: 2020.01.02 ~ 2022.09.01
     role: 지식재산 기반 R&D 정부 지원 사업 컨설팅 · 대리 · 기술사업화 및 정책 분석 팀
-    position: 대리
-    department: 기술사업화 및 정책 분석 팀
     items:
       - id: iptob-guideline
         title: AI 학습용 데이터 품질 가이드라인
@@ -674,39 +670,25 @@ projects:
             text: 가계부 UI 컴포넌트(캘린더, 일별·월별 결산, 예산·챌린지)와 Axios 기반 API 연동 레이어 구현.
 education:
   - id: edu-kakao
-    kind: 교육
     name: Kakao Tech Bootcamp AI 실무 과정 4기
     period: 2026.05 ~ 2026.11.18
   - id: edu-aice
-    kind: 자격증
     name: AICE ((주)한국경제신문, (주)KT)
-    certificate: AICE
-    issuer: (주)한국경제신문, (주)KT
     period: 2026.02.28
   - id: edu-zerobase-be
-    kind: 교육
     name: Zerobase Backend 34기 수료
     period: 2025.02 ~ 2025.08
   - id: edu-zerobase-fe
-    kind: 교육
     name: Zerobase Frontend 11기 수료
     period: 2023.01 ~ 2023.06
   - id: edu-university
-    kind: 학력
     name: 계명대학교 생명과학 전공 (경제금융학 복수전공) 졸업
-    school: 계명대학교
-    major: 생명과학
-    doubleMajor: 경제금융학
-    status: 졸업
     period: 2011.03 ~ 2018.02
   - id: edu-blog
-    kind: 기타
     name: 기술 블로그 (학습·트러블슈팅 회고)
   - id: volunteer-economy
-    kind: 봉사
     name: DGB 그룹 경제교육 봉사활동 (363시간)
     period: 2017.03 ~ 2017.12
   - id: volunteer-ged
-    kind: 봉사
     name: 달서구청 주관 검정고시 교육 봉사활동 (231시간)
     period: 2015.09 ~ 2016.07
