@@ -16,6 +16,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
+        <meta name="google-site-verification" content="n28q97D1JWL_143vNnoJkGnueUDusdiSIiZfqBLAbRA" />
         {/* 화면이 그려지기 전에 저장한 화면 모드를 적용해 깜빡임을 막는다. */}
         <script
           dangerouslySetInnerHTML={{
