@@ -1,14 +1,11 @@
 // react-router build 뒤에 사이트맵, 404.html을 build/client에 만든다.
 import { copyFileSync, existsSync, writeFileSync } from 'node:fs';
 import { SITE_URL } from '../app/consts.ts';
+import config from '../react-router.config.ts';
 
 const out = new URL('../build/client/', import.meta.url);
-const urls = [
-  { loc: `${SITE_URL}/` },
-  { loc: `${SITE_URL}/portfolio` },
-  { loc: `${SITE_URL}/chat` },
-  ...['fe', 'be', 'ai'].map((r) => ({ loc: `${SITE_URL}/resume/${r}` })),
-];
+// 주소 목록은 react-router.config.ts의 prerender 하나만 고친다.
+const urls = config.prerender.map((path) => ({ loc: `${SITE_URL}${path}` }));
 writeFileSync(
   new URL('sitemap.xml', out),
   `<?xml version="1.0" encoding="UTF-8"?>

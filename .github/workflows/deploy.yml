@@ -25,6 +25,8 @@ jobs:
       - run: npm ci && npm run typecheck && npm test
         working-directory: worker
       - run: npm run build
+      # 콘솔 오류와 PDF·DOCX 생성. 실패하면 배포하지 않는다.
+      - run: npm run smoke
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/client
