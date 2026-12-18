@@ -3,13 +3,13 @@
 	color-scheme: light dark;
 	--font-sans: 'Pretendard Variable', sans-serif;
 	--font-serif: 'Noto Serif KR', serif;
-	--paper: light-dark(#f1ede4, #1b1a17);
-	--ink: light-dark(#1c1a17, #ece7dc);
+	--paper: light-dark(#f8f6f1, #1b1a17);
+	--ink: light-dark(#1c1a17, #f8f6f1);
 	--muted: light-dark(#66605a, #a59e92);
-	--line: light-dark(#d5cec0, #3a372f);
+	--line: light-dark(#e0dbd0, #3a372f);
 	--accent: light-dark(#2b4c9b, #9db4ee);
 	--block: #2b4c9b;
-	--on-block: #f4f0e6;
+	--on-block: #f8f6f1;
 	--error: light-dark(#b3341c, #f08a73);
 }
 /* 방문자가 상단 버튼으로 고르면 기기 설정보다 우선한다. */

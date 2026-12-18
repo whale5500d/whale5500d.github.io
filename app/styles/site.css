@@ -108,9 +108,20 @@
 
 /* 소개: 색면 하나, 3열 경험, 왼쪽 제목 + 오른쪽 내용 */
 .intro .hero {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2.5em;
 	padding: 3.5em 3em;
 	background: var(--block);
 	color: var(--on-block);
+}
+/* 이력서 증명사진 비율(3.5:4.5). */
+.intro .hero .photo {
+	flex: none;
+	width: 154px;
+	height: 198px;
+	object-fit: cover;
 }
 .intro .hero .name {
 	margin: 0 0 1.5em;
@@ -190,6 +201,13 @@
 @media (max-width: 720px) {
 	.intro .hero {
 		padding: 2em 1.4em;
+		flex-direction: column-reverse;
+		align-items: flex-start;
+		gap: 1.5em;
+	}
+	.intro .hero .photo {
+		width: 119px;
+		height: 153px;
 	}
 	.intro .hero h1 {
 		font-size: 2.3em;

@@ -29,13 +29,16 @@ export default function Home() {
   return (
     <main className="intro">
       <section className="hero">
-        <p className="name">{SITE_TITLE}</p>
-        <h1>Product Engineer</h1>
-        <p className="lead">{SITE_DESCRIPTION}</p>
-        <p className="actions">
-          <Link className="button" to="/chat">맞춤 이력서 만들기</Link>
-          <Link to="/resume/fe">이력서 보기</Link>
-        </p>
+        <div>
+          <p className="name">{SITE_TITLE}</p>
+          <h1>Product Engineer</h1>
+          <p className="lead">{SITE_DESCRIPTION}</p>
+          <p className="actions">
+            <Link className="button" to="/chat">맞춤 이력서 만들기</Link>
+            <Link to="/resume/fe">이력서 보기</Link>
+          </p>
+        </div>
+        <img className="photo" src="/profile.jpg" alt={`${SITE_TITLE} 프로필 사진`} width={154} height={198} />
       </section>
 
       <section className="experiences" aria-label="핵심 경험">
