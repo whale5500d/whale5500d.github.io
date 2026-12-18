@@ -9,6 +9,7 @@
     "dev": "react-router dev",
     "check:source": "node scripts/check-source.ts",
     "typecheck": "react-router typegen && tsc",
+    "presmoke": "npm run build",
     "smoke": "node scripts/smoke.mjs",
     "build": "npm run check:source && react-router build && node scripts/postbuild.ts",
     "preview": "npx vite preview --outDir build/client"
