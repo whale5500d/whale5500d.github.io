@@ -4,7 +4,6 @@ export default [
   index('routes/home.tsx'),
   route('resume/:role', 'routes/resume.tsx'),
   route('chat', 'routes/chat.tsx'),
-  route('blog', 'routes/blog-list.tsx'),
-  route('blog/:slug', 'routes/blog-post.tsx'),
+  route('portfolio', 'routes/portfolio.tsx'),
   route('*', 'routes/not-found.tsx'),
 ] satisfies RouteConfig;

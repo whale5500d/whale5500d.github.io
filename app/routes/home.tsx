@@ -28,36 +28,49 @@ export const meta = () => pageMeta(`${SITE_TITLE} | Product Engineer`, SITE_DESC
 export default function Home() {
   return (
     <main className="intro">
-      <p className="name">{SITE_TITLE}</p>
-      <h1>Product Engineer</h1>
-      <p>{SITE_DESCRIPTION}</p>
+      <section className="hero">
+        <p className="name">{SITE_TITLE}</p>
+        <h1>Product Engineer</h1>
+        <p className="lead">{SITE_DESCRIPTION}</p>
+        <p className="actions">
+          <Link className="button" to="/chat">맞춤 이력서 만들기</Link>
+          <Link to="/resume/fe">이력서 보기</Link>
+        </p>
+      </section>
 
-      <h2>핵심 경험</h2>
-      <ul>
+      <section className="experiences" aria-label="핵심 경험">
         {experiences.map(({ area, text }) => (
-          <li key={area}><strong>{area}</strong>: {text}</li>
+          <article key={area}>
+            <h3>{area}</h3>
+            <p>{text}</p>
+          </article>
         ))}
-      </ul>
+      </section>
 
-      <h2>주력 기술</h2>
-      <ul className="skills">
-        {skills.map((skill) => <li key={skill}>{skill}</li>)}
-      </ul>
+      <section className="row">
+        <h2>주력 기술</h2>
+        <ul className="skills">
+          {skills.map((skill) => <li key={skill}>{skill}</li>)}
+        </ul>
+      </section>
 
-      <h2>직무별 이력서</h2>
-      <p>채용 조건에 맞춘 이력서가 필요하면 <Link to="/chat">맞춤 이력서</Link>를 이용해 주세요.</p>
-      <ul>
-        <li><Link to="/resume/fe">프론트엔드 개발자</Link></li>
-        <li><Link to="/resume/be">백엔드 개발자</Link></li>
-        <li><Link to="/resume/ai">AI 엔지니어</Link></li>
-      </ul>
+      <section className="row">
+        <h2>직무별 이력서</h2>
+        <ul>
+          <li><Link to="/resume/fe">프론트엔드 개발자</Link></li>
+          <li><Link to="/resume/be">백엔드 개발자</Link></li>
+          <li><Link to="/resume/ai">AI 엔지니어</Link></li>
+        </ul>
+      </section>
 
-      <h2>링크</h2>
-      <ul>
-        <li><a href={GITHUB_URL}>GitHub</a></li>
-        <li>이메일: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-        <li><a href={OLD_BLOG_URL}>이전 기술 블로그</a></li>
-      </ul>
+      <section className="row">
+        <h2>링크</h2>
+        <ul className="links">
+          <li><a href={GITHUB_URL}>GitHub</a></li>
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li><a href={OLD_BLOG_URL}>이전 기술 블로그</a></li>
+        </ul>
+      </section>
     </main>
   );
 }

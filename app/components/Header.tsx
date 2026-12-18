@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router';
-import { GITHUB_URL, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   return (
@@ -12,11 +13,9 @@ export function Header() {
           <NavLink to="/" end>소개</NavLink>
           <NavLink to="/resume/fe">이력서</NavLink>
           <NavLink to="/chat">맞춤 이력서</NavLink>
-          <NavLink to="/blog">글</NavLink>
+          <NavLink to="/portfolio">포트폴리오</NavLink>
         </div>
-        <div className="social-links">
-          <a href={GITHUB_URL}>GitHub</a>
-        </div>
+        <ThemeToggle />
       </nav>
     </header>
   );
