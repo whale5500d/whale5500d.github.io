@@ -29,7 +29,7 @@ export default function Resume({ params }: Route.ComponentProps) {
         ))}
       </nav>
 
-      <ResumeView key={role} resume={resume} />
+      <ResumeView key={role} resume={resume} photo="/profile.jpg" />
     </main>
   );
 }

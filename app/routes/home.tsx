@@ -38,7 +38,7 @@ export default function Home() {
             <Link to="/resume/fe">이력서 보기</Link>
           </p>
         </div>
-        <img className="photo" src="/profile.jpg" alt={`${SITE_TITLE} 프로필 사진`} width={154} height={198} />
+        <img className="mascot" src="/whale.svg" alt="고래 마스코트" width={240} height={240} />
       </section>
 
       <section className="experiences" aria-label="핵심 경험">

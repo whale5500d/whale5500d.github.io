@@ -1,11 +1,11 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
-import '@fontsource/noto-serif-kr/400.css';
-import '@fontsource/noto-serif-kr/600.css';
 import './styles/global.css';
 import './styles/site.css';
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { Preloader } from './components/Preloader';
+import { Whale } from './components/Whale';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -20,12 +20,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
           }}
         />
+        {/* 프리로더는 한 방문에 한 번만 보인다. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('intro'))document.documentElement.dataset.intro='seen';else sessionStorage.setItem('intro','1')}catch(e){}",
+          }}
+        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="sitemap" href="/sitemap.xml" />
         <Meta />
         <Links />
       </head>
       <body>
+        <Preloader />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -49,7 +56,8 @@ export function ErrorBoundary({ error }: { error: unknown }) {
   return (
     <>
       <Header />
-      <main>
+      <main className="not-found">
+        <Whale className="mascot" />
         <h1>{message}</h1>
         <p><a href="/">소개로 돌아가기</a></p>
       </main>

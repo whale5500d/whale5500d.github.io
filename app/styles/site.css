@@ -116,12 +116,10 @@
 	background: var(--block);
 	color: var(--on-block);
 }
-/* 이력서 증명사진 비율(3.5:4.5). */
-.intro .hero .photo {
+.intro .hero .mascot {
 	flex: none;
-	width: 154px;
-	height: 198px;
-	object-fit: cover;
+	width: clamp(150px, 22vw, 240px);
+	height: auto;
 }
 .intro .hero .name {
 	margin: 0 0 1.5em;
@@ -133,7 +131,6 @@
 .intro .hero .lead {
 	max-width: 24em;
 	margin: 0;
-	font-family: var(--font-serif);
 	font-size: 1.45em;
 }
 .intro .actions {
@@ -198,6 +195,17 @@
 	flex-wrap: wrap;
 	gap: 0.4em 1.8em;
 }
+/* 좁은 창에서도 제목이 한 줄에 들어가게 한다. */
+@media (max-width: 900px) {
+	.intro .hero h1 {
+		font-size: 2.6em;
+	}
+}
+@media (max-width: 780px) {
+	.intro .hero h1 {
+		font-size: 2.3em;
+	}
+}
 @media (max-width: 720px) {
 	.intro .hero {
 		padding: 2em 1.4em;
@@ -205,9 +213,9 @@
 		align-items: flex-start;
 		gap: 1.5em;
 	}
-	.intro .hero .photo {
-		width: 119px;
-		height: 153px;
+	.intro .hero .mascot {
+		width: 150px;
+		height: 150px;
 	}
 	.intro .hero h1 {
 		font-size: 2.3em;
@@ -223,11 +231,131 @@
 }
 
 /* 포트폴리오 */
+.portfolio,
+.not-found {
+	text-align: center;
+}
 .portfolio p {
 	margin: 0;
-	padding-top: 1.5em;
-	border-top: 1px solid var(--line);
 	color: var(--muted);
+}
+.mascot {
+	color: light-dark(#1f2a52, #f8f6f1);
+}
+.portfolio .mascot,
+.not-found .mascot {
+	display: block;
+	width: 110px;
+	height: 110px;
+	margin: 1em auto;
+}
+
+/* 맞춤 이력서를 만드는 동안의 로더. 작게 쓰므로 선을 굵게 한다. */
+.chat .messages li.loading {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+}
+.loading .mascot {
+	width: 56px;
+	height: 56px;
+	overflow: visible;
+	animation: swim 1.6s ease-in-out infinite;
+}
+.loading .mascot > g {
+	stroke-width: 24;
+}
+.loading .mascot > g > path,
+.loading .drop path {
+	stroke-dasharray: 1 1;
+	animation: draw-loop 2.4s ease-in-out infinite;
+}
+@keyframes draw-loop {
+	0% { stroke-dashoffset: 1; opacity: 0; }
+	4% { opacity: 1; }
+	45%, 90% { stroke-dashoffset: 0; opacity: 1; }
+	100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.loading .mascot,
+	.loading .mascot path {
+		animation: none !important;
+	}
+}
+
+/* 프리로더: 선이 그려지고(1.1초) 한 번 헤엄친 뒤(1.6초) 3초에 사라진다. */
+.preloader {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: var(--block);
+	color: var(--on-block);
+	animation: preloader-out 0.3s ease 2.7s forwards;
+}
+:root[data-intro='seen'] .preloader {
+	display: none;
+}
+.preloader > svg:first-child {
+	width: 110px;
+	height: 110px;
+	overflow: visible;
+	animation: swim 1.6s ease-in-out 1.1s infinite both;
+}
+.preloader > svg:first-child > g > path,
+.preloader .drop path {
+	stroke-dasharray: 1 1;
+	animation: draw 1.1s ease-in-out both;
+}
+.preloader .drop {
+	transform-box: fill-box;
+	transform-origin: center bottom;
+	animation: pop 0.5s ease-out 0.8s both;
+}
+.preloader .wave {
+	width: 100px;
+	height: 7px;
+}
+.preloader .wave path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	animation: flow 1.2s linear infinite;
+}
+@keyframes preloader-out {
+	to {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+@keyframes swim {
+	0%, 100% { transform: translateY(6px) rotate(2deg); }
+	50% { transform: translateY(-10px) rotate(-3deg); }
+}
+@keyframes draw {
+	0% { stroke-dashoffset: 1; opacity: 0; }
+	4% { opacity: 1; }
+	100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes pop {
+	from { opacity: 0; transform: scale(0.3); }
+}
+@keyframes flow {
+	to { transform: translateX(-60px); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.preloader {
+		display: none;
+	}
+}
+@media print {
+	.preloader {
+		display: none;
+	}
 }
 
 /* 직무별 이력서 */
@@ -254,6 +382,24 @@ main.resume {
 	color: var(--on-block);
 	background: var(--block);
 	border-color: var(--block);
+}
+.resume .resume-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 1.6em;
+}
+/* 이력서 증명사진 비율(3.5:4.5). */
+.resume .resume-head .photo {
+	flex: none;
+	width: 154px;
+	height: 198px;
+	object-fit: cover;
+}
+@media (max-width: 720px) {
+	.resume .resume-head {
+		flex-direction: column;
+		gap: 1em;
+	}
 }
 .resume .name {
 	margin: 0;

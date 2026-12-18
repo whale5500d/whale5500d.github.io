@@ -2,7 +2,6 @@
 :root {
 	color-scheme: light dark;
 	--font-sans: 'Pretendard Variable', sans-serif;
-	--font-serif: 'Noto Serif KR', serif;
 	--paper: light-dark(#f8f6f1, #1b1a17);
 	--ink: light-dark(#1c1a17, #f8f6f1);
 	--muted: light-dark(#66605a, #a59e92);
@@ -44,8 +43,8 @@ h2,
 h3,
 h4 {
 	margin: 0 0 0.5rem;
-	font-family: var(--font-serif);
-	font-weight: 600;
+	letter-spacing: -0.015em;
+	font-weight: 700;
 	line-height: 1.35;
 }
 h1 {

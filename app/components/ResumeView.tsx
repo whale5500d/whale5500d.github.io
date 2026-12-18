@@ -3,7 +3,7 @@ import type { ResumeContent } from '../resume/content';
 import { downloadResume, type ResumeFormat } from '../resume/download';
 
 // 이력서 본문과 PDF·DOCX 버튼. 직무별 이력서와 맞춤 이력서가 같이 쓴다.
-export function ResumeView({ resume }: { resume: ResumeContent }) {
+export function ResumeView({ resume, photo }: { resume: ResumeContent; photo?: string }) {
   const [busy, setBusy] = useState<ResumeFormat | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -22,23 +22,26 @@ export function ResumeView({ resume }: { resume: ResumeContent }) {
 
   return (
     <>
-      <header>
-        <p className="name">{resume.name}</p>
-        <h1>{resume.title}</h1>
-        <p>{resume.summary}</p>
-        <ul className="contacts">
-          {resume.contacts.map((c) => (
-            <li key={c.label}>{c.label} <a href={c.href}>{c.value}</a></li>
-          ))}
-        </ul>
-        <div className="downloads">
-          {(['pdf', 'docx'] as const).map((format) => (
-            <button key={format} type="button" disabled={busy !== null} onClick={() => download(format)}>
-              {busy === format ? '만드는 중…' : `${format.toUpperCase()} 다운로드`}
-            </button>
-          ))}
+      <header className="resume-head">
+        {photo && <img className="photo" src={photo} alt={`${resume.name} 증명사진`} width={154} height={198} />}
+        <div>
+          <p className="name">{resume.name}</p>
+          <h1>{resume.title}</h1>
+          <p>{resume.summary}</p>
+          <ul className="contacts">
+            {resume.contacts.map((c) => (
+              <li key={c.label}>{c.label} <a href={c.href}>{c.value}</a></li>
+            ))}
+          </ul>
+          <div className="downloads">
+            {(['pdf', 'docx'] as const).map((format) => (
+              <button key={format} type="button" disabled={busy !== null} onClick={() => download(format)}>
+                {busy === format ? '만드는 중…' : `${format.toUpperCase()} 다운로드`}
+              </button>
+            ))}
+          </div>
+          {failed && <p role="alert" className="error">파일을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.</p>}
         </div>
-        {failed && <p role="alert" className="error">파일을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.</p>}
       </header>
 
       <section>

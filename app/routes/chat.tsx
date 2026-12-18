@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ResumeView } from '../components/ResumeView';
+import { Whale } from '../components/Whale';
 import { SITE_TITLE } from '../consts';
 import { buildCustomResume, type ResumeSelection, type RoleId } from '../resume/content';
 import { pageMeta } from '../seo';
@@ -85,7 +86,12 @@ export default function Chat() {
               )}
             </li>
           ))}
-          {busy && <li>만드는 중…</li>}
+          {busy && (
+            <li className="loading">
+              <Whale className="mascot" />
+              만드는 중…
+            </li>
+          )}
         </ul>
         <form onSubmit={(e) => { e.preventDefault(); send(); }}>
           <textarea
