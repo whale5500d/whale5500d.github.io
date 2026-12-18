@@ -9,6 +9,9 @@ const entry = z.strictObject({
   name: text,
   period: text,
   role: text,
+  // 회사 양식의 직위·부서 칸에 쓴다. role 문장에 있는 말만 나눠 적는다.
+  position: text.optional(),
+  department: text.optional(),
   stack: z.array(text).optional(),
   url: z.url().optional(),
   items: z.array(
@@ -18,6 +21,20 @@ const entry = z.strictObject({
       bullets: z.array(z.strictObject({ id, label: text.optional(), text })).min(1),
     }),
   ),
+});
+
+// 회사 양식의 칸을 고르는 데 쓴다. 학교·전공·졸업 여부·발행처는 name에 있는 말만 나눠 적는다.
+const education = z.strictObject({
+  id,
+  kind: z.enum(['학력', '교육', '자격증', '봉사', '기타']),
+  name: text,
+  period: text.optional(),
+  school: text.optional(),
+  major: text.optional(),
+  doubleMajor: text.optional(),
+  status: text.optional(),
+  certificate: text.optional(),
+  issuer: text.optional(),
 });
 
 const selection = z.array(z.strictObject({ entry: id, items: z.array(id) }));
@@ -44,7 +61,7 @@ export const resumeSchema = z
       roles: z.strictObject({ fe: role, be: role, ai: role }),
       experience: z.array(entry),
       projects: z.array(entry),
-      education: z.array(z.strictObject({ id, name: text, period: text.optional() })),
+      education: z.array(education),
     })
     .superRefine((data, ctx) => {
       const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
@@ -60,6 +77,14 @@ export const resumeSchema = z
       ]) {
         if (seen.has(id)) fail(`중복 ID: ${id}`);
         seen.add(id);
+      }
+      // 나눠 적은 값이 원래 문장에 없으면 새 사실이 끼어든 것이므로 실패시킨다.
+      const mustContain = (id: string, sentence: string, parts: (string | undefined)[]) => {
+        for (const part of parts) if (part && !sentence.includes(part)) fail(`${id}: 원래 문장에 없는 값 ${part}`);
+      };
+      for (const e of entries) mustContain(e.id, e.role, [e.position, e.department]);
+      for (const e of data.education) {
+        mustContain(e.id, e.name, [e.school, e.major, e.doubleMajor, e.status, e.certificate, e.issuer]);
       }
       for (const [name, r] of Object.entries(data.roles)) {
         for (const kind of ['experience', 'projects'] as const) {
